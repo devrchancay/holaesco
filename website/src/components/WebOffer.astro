@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import webImage from '../assets/images/service-web.webp';
+import { getDictionary } from '../i18n';
+import ContactButton from './ContactButton.astro';
+
+const t = getDictionary(Astro.currentLocale);
+const offer = t.webOffer;
+---
+
+<section id={offer.anchor} class="container web-offer" aria-labelledby="webs-titulo">
+  <div class="panel on-plum">
+    <Image
+      class="picture"
+      src={webImage}
+      alt={offer.imageAlt}
+      widths={[480, 720, 960, 1200]}
+      sizes="(min-width: 1160px) 500px, (min-width: 800px) 45vw, 100vw"
+    />
+    <div class="body">
+      <h2 id="webs-titulo">{offer.title}</h2>
+      <p class="description">{offer.description}</p>
+      <ul class="features">
+        {offer.features.map((feature) => <li>{feature}</li>)}
+      </ul>
+      <p class="note">{offer.note}</p>
+      <div class="foot">
+        <p class="price">{offer.price}</p>
+        <ContactButton label={offer.cta} message={offer.whatsappMessage} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .web-offer {
+    padding-bottom: 96px;
+  }
+
+  .panel {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 24px;
+    background: var(--color-plum);
+    color: var(--color-white);
+  }
+
+  .picture {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 14px;
+  }
+
+  @media (min-width: 800px) {
+    .panel {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    .picture {
+      height: 100%;
+    }
+
+    .body {
+      justify-content: center;
+    }
+
+    .body {
+      padding: 24px 36px;
+    }
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .description {
+    max-width: 40ch;
+    font-size: 19px;
+    color: var(--color-tint);
+  }
+
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .features li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .features li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: var(--color-mango);
+  }
+
+  .note {
+    max-width: 44ch;
+    font-size: 15px;
+    color: var(--color-tint);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-plum-line);
+  }
+
+  .price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+</style>

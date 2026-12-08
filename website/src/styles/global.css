@@ -1,0 +1,219 @@
+:root {
+  --color-plum: #4a1f45;
+  --color-plum-dark: #321430;
+  --color-plum-line: #6b3f66;
+  --color-mango: #ffb347;
+  --color-ink: #22101f;
+  --color-text-soft: #46323f;
+  --color-text-muted: #5f4a5c;
+  --color-line: #ede3ec;
+  --color-surface: #fbf8fb;
+  --color-tint: #f6eef5;
+  --color-tint-line: #dcc8d9;
+  --color-white: #fff;
+
+  --page-width: 1160px;
+  --page-gutter: 24px;
+  /* Height of the sticky header, so anchored sections are not hidden under it. */
+  --header-height: 69px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-mango);
+  color: var(--color-ink);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: var(--color-tint);
+}
+
+a {
+  color: var(--color-plum);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-plum-dark);
+  text-decoration-thickness: 2px;
+}
+
+/* Plum ring on light surfaces, mango on plum ones: both clear 3:1. */
+:focus-visible {
+  outline: 3px solid var(--color-plum);
+  outline-offset: 3px;
+}
+
+.on-plum :focus-visible {
+  outline-color: var(--color-mango);
+}
+
+.container {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.text-soft {
+  color: var(--color-text-soft);
+}
+
+.text-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--color-plum);
+  color: var(--color-white);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:hover {
+  color: var(--color-white);
+  transform: none;
+}
+
+/* Buttons: one shape, four sizes, three colours. */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--md {
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+.btn--lg {
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 18px;
+}
+
+.btn--xl {
+  min-height: 58px;
+  padding: 0 30px;
+  font-size: 19px;
+}
+
+.btn--plum,
+.btn--plum:hover {
+  background: var(--color-plum);
+  color: var(--color-white);
+}
+
+.btn--plum:hover {
+  background: var(--color-plum-dark);
+}
+
+.btn--mango,
+.btn--mango:hover {
+  background: var(--color-mango);
+  color: var(--color-ink);
+}
+
+.btn--mango:hover {
+  background: #ffa424;
+}
+
+.btn--outline {
+  border: 1.5px solid var(--color-plum);
+}
+
+.btn--outline:hover {
+  background: var(--color-tint);
+}
+
+.btn svg {
+  flex: none;
+}

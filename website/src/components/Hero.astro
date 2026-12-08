@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/images/hero-devices.webp';
+import { getDictionary } from '../i18n';
+import ContactButton from './ContactButton.astro';
+
+const t = getDictionary(Astro.currentLocale);
+---
+
+<section class="container hero">
+  <div class="copy">
+    <h1>{t.hero.title}</h1>
+    <p class="lead">{t.hero.lead}</p>
+    <div class="actions">
+      <ContactButton label={t.hero.primaryCta} size="lg" />
+      <p class="reassurance">{t.hero.reassurance}</p>
+      <a class="text-link secondary" href={`#${t.webOffer.anchor}`}>{t.hero.secondaryCta}</a>
+    </div>
+  </div>
+  <Image
+    class="visual"
+    src={heroImage}
+    alt={t.hero.imageAlt}
+    widths={[480, 720, 960, 1240]}
+    sizes="(min-width: 1160px) 620px, (min-width: 1040px) 50vw, 100vw"
+    priority
+  />
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px 64px;
+    padding-block: 64px 88px;
+  }
+
+  .copy {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--color-plum);
+  }
+
+  .lead {
+    max-width: 44ch;
+    margin-top: 24px;
+    font-size: 20px;
+    color: var(--color-text-soft);
+  }
+
+  /* The reassurance always sits right under the button it is about: the link
+     goes beside the button when there is room, and below the note on phones. */
+  .actions {
+    display: grid;
+    grid-template-areas:
+      'button'
+      'note'
+      'link';
+    justify-items: start;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .actions :global(.btn) {
+    grid-area: button;
+  }
+
+  .reassurance {
+    grid-area: note;
+    font-size: 15px;
+    color: var(--color-text-muted);
+  }
+
+  .secondary {
+    grid-area: link;
+  }
+
+  @media (min-width: 480px) {
+    .actions {
+      grid-template-areas:
+        'button link'
+        'note note';
+      grid-template-columns: auto auto;
+      justify-content: start;
+      align-items: center;
+      gap: 12px 24px;
+    }
+
+    .secondary {
+      min-height: 54px;
+    }
+  }
+
+  .visual {
+    flex: 1 1 480px;
+    min-width: 0;
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+</style>

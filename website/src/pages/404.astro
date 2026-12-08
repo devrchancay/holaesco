@@ -1,0 +1,24 @@
+---
+import { getDictionary } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const t = getDictionary(Astro.currentLocale);
+---
+
+<BaseLayout title={t.notFound.title} description={t.notFound.lead} noindex>
+  <section class="container not-found">
+    <h1 class="section-title">{t.notFound.heading}</h1>
+    <p class="text-soft">{t.notFound.lead}</p>
+    <a class="btn btn--lg btn--plum" href="/">{t.notFound.cta}</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-block: 96px 120px;
+  }
+</style>

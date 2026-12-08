@@ -1,0 +1,65 @@
+---
+import type { ImageMetadata } from 'astro';
+import aiImage from '../assets/images/service-ai.webp';
+import appsImage from '../assets/images/service-apps.webp';
+import systemsImage from '../assets/images/service-systems.webp';
+import { getDictionary } from '../i18n';
+import ServiceCard from './ServiceCard.astro';
+
+const t = getDictionary(Astro.currentLocale);
+
+const images: Record<string, ImageMetadata> = {
+  apps: appsImage,
+  systems: systemsImage,
+  ai: aiImage,
+};
+---
+
+<section id="servicios" class="services" aria-labelledby="servicios-titulo">
+  <div class="container inner">
+    <div class="heading">
+      <h2 id="servicios-titulo" class="section-title">{t.services.title}</h2>
+      <p class="lead text-soft">{t.services.lead}</p>
+    </div>
+    <div class="grid">
+      {t.services.items.map((service) => <ServiceCard {...service} image={images[service.key]} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    margin-top: 96px;
+    border-block: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+
+  .inner {
+    padding-block: 88px;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 40px;
+    margin-bottom: 44px;
+  }
+
+  .section-title {
+    flex: 1 1 420px;
+    max-width: 20ch;
+  }
+
+  .lead {
+    flex: 1 1 320px;
+    max-width: 40ch;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+  }
+</style>

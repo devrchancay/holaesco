@@ -1,0 +1,72 @@
+---
+import { getDictionary } from '../i18n';
+import ContactButton from './ContactButton.astro';
+
+const t = getDictionary(Astro.currentLocale);
+---
+
+<section id="proceso" class="container process" aria-labelledby="proceso-titulo">
+  <h2 id="proceso-titulo" class="section-title">{t.process.title}</h2>
+  <ol>
+    {
+      t.process.steps.map((step, index) => (
+        <li>
+          <span class="step">
+            {t.process.stepLabel} {index + 1}
+          </span>
+          <h3>{step.title}</h3>
+          <p class="text-soft">{step.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="next">
+    <p>{t.process.ctaLead}</p>
+    <ContactButton label={t.process.cta} tone="plum" />
+  </div>
+</section>
+
+<style>
+  .section-title {
+    margin-bottom: 40px;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 32px 40px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 20px;
+    border-top: 2px solid var(--color-plum);
+  }
+
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 40px;
+  }
+
+  .next p {
+    font-weight: 600;
+    font-size: 19px;
+  }
+
+  .step {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--color-text-muted);
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+</style>

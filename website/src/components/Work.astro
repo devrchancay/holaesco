@@ -1,0 +1,48 @@
+---
+import { getDictionary, isPlaceholder } from '../i18n';
+
+const t = getDictionary(Astro.currentLocale);
+// The section stays off the page until there is real work to show.
+const items = t.work.items.filter((item) => !isPlaceholder(item));
+---
+
+{
+  items.length > 0 && (
+    <section id="trabajos" class="container work" aria-labelledby="trabajos-titulo">
+      <h2 id="trabajos-titulo" class="section-title">
+        {t.work.title}
+      </h2>
+      <ul>
+        {items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .work {
+    padding-top: 96px;
+  }
+
+  .section-title {
+    margin-bottom: 32px;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 28px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    border-radius: 16px;
+    background: var(--color-tint);
+    color: var(--color-text-muted);
+  }
+</style>

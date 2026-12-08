@@ -1,0 +1,121 @@
+---
+import FacebookIcon from '../assets/icons/facebook.svg';
+import InstagramIcon from '../assets/icons/instagram.svg';
+import LinkedinIcon from '../assets/icons/linkedin.svg';
+import TiktokIcon from '../assets/icons/tiktok.svg';
+import { siteConfig } from '../config/site';
+import { getDictionary } from '../i18n';
+import ContactButton from './ContactButton.astro';
+
+const t = getDictionary(Astro.currentLocale);
+
+// Brand names, not translated. Profiles without a URL yet are not shown.
+const socialLinks = [
+  { name: 'Instagram', url: siteConfig.social.instagram, Icon: InstagramIcon },
+  { name: 'Facebook', url: siteConfig.social.facebook, Icon: FacebookIcon },
+  { name: 'TikTok', url: siteConfig.social.tiktok, Icon: TiktokIcon },
+  { name: 'LinkedIn', url: siteConfig.social.linkedin, Icon: LinkedinIcon },
+].filter((link) => link.url !== '');
+---
+
+<footer id="contacto" class="site-footer on-plum">
+  <div class="container cta">
+    <div class="pitch">
+      <h2 class="title">{t.footer.title}</h2>
+      <p class="lead">{t.footer.lead}</p>
+    </div>
+    <ContactButton label={t.footer.cta} size="xl" />
+  </div>
+  <div class="legal">
+    <div class="container bar">
+      <p class="tagline">{t.footer.tagline}</p>
+{
+        socialLinks.length > 0 && (
+          <nav class="social" aria-label={t.footer.socialLabel}>
+            {socialLinks.map(({ name, url, Icon }) => (
+              <a href={url} aria-label={name} rel="noopener me">
+                <Icon width={22} height={22} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+        )
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-plum);
+    color: var(--color-white);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 40px;
+    padding-block: 72px;
+  }
+
+  .pitch {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    font-size: 18px;
+    color: var(--color-tint);
+  }
+
+  .legal {
+    border-top: 1px solid var(--color-plum-line);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-block: 20px;
+  }
+
+  .tagline {
+    font-size: 15px;
+    color: var(--color-tint);
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #b79ab4;
+    border-radius: 10px;
+    background: #5c2c56;
+    color: var(--color-white);
+  }
+
+  .social a:hover {
+    background: var(--color-plum-line);
+  }
+</style>

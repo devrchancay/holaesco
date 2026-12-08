@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T23:00:00Z",
+  "title": "Design System: Esco",
+  "extensions": {
+    "colorMeta": {
+      "plum": {
+        "role": "primary",
+        "displayName": "Ciruela",
+        "tonalRamp": [
+          "oklch(15% 0.054 335)",
+          "oklch(27% 0.09 335)",
+          "oklch(40% 0.09 335)",
+          "oklch(53% 0.081 335)",
+          "oklch(66% 0.063 335)",
+          "oklch(78% 0.045 335)",
+          "oklch(88% 0.027 335)",
+          "oklch(95% 0.013 335)"
+        ]
+      },
+      "plum-dark": {
+        "role": "primary",
+        "displayName": "Ciruela oscura",
+        "tonalRamp": [
+          "oklch(15% 0.042 335)",
+          "oklch(27% 0.07 335)",
+          "oklch(40% 0.07 335)",
+          "oklch(53% 0.063 335)",
+          "oklch(66% 0.049 335)",
+          "oklch(78% 0.035 335)",
+          "oklch(88% 0.021 335)",
+          "oklch(95% 0.011 335)"
+        ]
+      },
+      "mango": {
+        "role": "secondary",
+        "displayName": "Mango",
+        "tonalRamp": [
+          "oklch(15% 0.084 70)",
+          "oklch(27% 0.14 70)",
+          "oklch(40% 0.14 70)",
+          "oklch(53% 0.126 70)",
+          "oklch(66% 0.098 70)",
+          "oklch(78% 0.07 70)",
+          "oklch(88% 0.042 70)",
+          "oklch(95% 0.021 70)"
+        ]
+      },
+      "mango-hover": {
+        "role": "secondary",
+        "displayName": "Mango, hover",
+        "tonalRamp": [
+          "oklch(15% 0.096 68)",
+          "oklch(27% 0.16 68)",
+          "oklch(40% 0.16 68)",
+          "oklch(53% 0.144 68)",
+          "oklch(66% 0.112 68)",
+          "oklch(78% 0.08 68)",
+          "oklch(88% 0.048 68)",
+          "oklch(95% 0.024 68)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "tonalRamp": [
+          "oklch(15% 0.024 340)",
+          "oklch(27% 0.04 340)",
+          "oklch(40% 0.04 340)",
+          "oklch(53% 0.036 340)",
+          "oklch(66% 0.028 340)",
+          "oklch(78% 0.02 340)",
+          "oklch(88% 0.012 340)",
+          "oklch(95% 0.006 340)"
+        ]
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Texto suave",
+        "tonalRamp": [
+          "oklch(15% 0.021 345)",
+          "oklch(27% 0.035 345)",
+          "oklch(40% 0.035 345)",
+          "oklch(53% 0.032 345)",
+          "oklch(66% 0.025 345)",
+          "oklch(78% 0.018 345)",
+          "oklch(88% 0.011 345)",
+          "oklch(95% 0.005 345)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Texto tenue",
+        "tonalRamp": [
+          "oklch(15% 0.021 335)",
+          "oklch(27% 0.035 335)",
+          "oklch(40% 0.035 335)",
+          "oklch(53% 0.032 335)",
+          "oklch(66% 0.025 335)",
+          "oklch(78% 0.018 335)",
+          "oklch(88% 0.011 335)",
+          "oklch(95% 0.005 335)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "tonalRamp": [
+          "oklch(15% 0.007 330)",
+          "oklch(27% 0.012 330)",
+          "oklch(40% 0.012 330)",
+          "oklch(53% 0.011 330)",
+          "oklch(66% 0.008 330)",
+          "oklch(78% 0.006 330)",
+          "oklch(88% 0.004 330)",
+          "oklch(95% 0.002 330)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Superficie",
+        "tonalRamp": [
+          "oklch(15% 0.004 330)",
+          "oklch(27% 0.006 330)",
+          "oklch(40% 0.006 330)",
+          "oklch(53% 0.005 330)",
+          "oklch(66% 0.004 330)",
+          "oklch(78% 0.003 330)",
+          "oklch(88% 0.002 330)",
+          "oklch(95% 0.001 330)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Lila claro",
+        "tonalRamp": [
+          "oklch(15% 0.007 330)",
+          "oklch(27% 0.012 330)",
+          "oklch(40% 0.012 330)",
+          "oklch(53% 0.011 330)",
+          "oklch(66% 0.008 330)",
+          "oklch(78% 0.006 330)",
+          "oklch(88% 0.004 330)",
+          "oklch(95% 0.002 330)"
+        ]
+      },
+      "tint-line": {
+        "role": "neutral",
+        "displayName": "Línea lila",
+        "tonalRamp": [
+          "oklch(15% 0.018 332)",
+          "oklch(27% 0.03 332)",
+          "oklch(40% 0.03 332)",
+          "oklch(53% 0.027 332)",
+          "oklch(66% 0.021 332)",
+          "oklch(78% 0.015 332)",
+          "oklch(88% 0.009 332)",
+          "oklch(95% 0.004 332)"
+        ]
+      },
+      "plum-line": {
+        "role": "neutral",
+        "displayName": "Línea ciruela",
+        "tonalRamp": [
+          "oklch(15% 0.042 335)",
+          "oklch(27% 0.07 335)",
+          "oklch(40% 0.07 335)",
+          "oklch(53% 0.063 335)",
+          "oklch(66% 0.049 335)",
+          "oklch(78% 0.035 335)",
+          "oklch(88% 0.021 335)",
+          "oklch(95% 0.011 335)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(53% 0.0 0)",
+          "oklch(66% 0.0 0)",
+          "oklch(78% 0.0 0)",
+          "oklch(88% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero sentence only, in plum."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per section."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service card names and the offer price."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "FAQ questions, step titles, item names, card prices."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Paragraph directly under a display or headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Step numbers, reassurance note, footer tagline."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button-hover",
+        "value": "background-color 0.15s ease-out",
+        "purpose": "Button background change on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hero-actions",
+        "value": "480px"
+      },
+      {
+        "name": "header",
+        "value": "640px"
+      },
+      {
+        "name": "examples",
+        "value": "680px"
+      },
+      {
+        "name": "offer",
+        "value": "800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary contact button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main WhatsApp action: hero, offer panel, footer.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg>Empezar por WhatsApp</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;font-family:var(--font-body,Figtree,system-ui,sans-serif);font-weight:600;text-decoration:none;transition:background-color .15s ease-out;min-height:54px;padding:0 28px;font-size:18px;background:#ffb347;color:#22101f} .ds-btn-primary:hover{background:#ffa424} .ds-btn-primary:active{transform:translateY(1px)} .ds-btn-primary:focus-visible{ outline:3px solid #4a1f45;outline-offset:3px;}"
+    },
+    {
+      "name": "Plum button",
+      "kind": "button",
+      "refersTo": "button-plum",
+      "description": "Contact action on a white section that is not the main one.",
+      "html": "<a class=\"ds-btn-plum\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg>Escribir por WhatsApp</a>",
+      "css": ".ds-btn-plum{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;font-family:var(--font-body,Figtree,system-ui,sans-serif);font-weight:600;text-decoration:none;transition:background-color .15s ease-out;min-height:46px;padding:0 20px;font-size:16px;background:#4a1f45;color:#fff} .ds-btn-plum:hover{background:#321430} .ds-btn-plum:active{transform:translateY(1px)} .ds-btn-plum:focus-visible{ outline:3px solid #4a1f45;outline-offset:3px;}"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Contact action inside a secondary service card.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg>Cotizar mi app</a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;font-family:var(--font-body,Figtree,system-ui,sans-serif);font-weight:600;text-decoration:none;transition:background-color .15s ease-out;min-height:46px;padding:0 20px;font-size:16px;border:1.5px solid #4a1f45;color:#4a1f45;background:#fff} .ds-btn-outline:hover{background:#f6eef5} .ds-btn-outline:active{transform:translateY(1px)} .ds-btn-outline:focus-visible{ outline:3px solid #4a1f45;outline-offset:3px;}"
+    },
+    {
+      "name": "Service card",
+      "kind": "card",
+      "refersTo": "card-service",
+      "description": "Secondary service: image, title, description, price and outline button.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-img\"></div><div class=\"ds-card-body\"><h3>Apps</h3><p>Una app que tus clientes abren desde el teléfono.</p><div class=\"ds-card-foot\"><strong>Con cotización</strong></div></div></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:12px;max-width:340px;padding:12px;border:1px solid #ede3ec;border-radius:24px;background:#fff;color:#22101f;font-family:var(--font-body,Figtree,system-ui,sans-serif)} .ds-card-img{aspect-ratio:4/3;border-radius:16px;background:#f6eef5} .ds-card-body{display:flex;flex-direction:column;gap:14px;padding:10px 12px 12px} .ds-card h3{margin:0;font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-size:27px;line-height:1.1;letter-spacing:-.02em;color:#4a1f45} .ds-card p{margin:0;color:#46323f} .ds-card-foot{padding-top:18px;border-top:1px solid #ede3ec;font-size:20px}"
+    },
+    {
+      "name": "Offer panel",
+      "kind": "card",
+      "refersTo": "panel-offer",
+      "description": "The main offer on plum, one per page.",
+      "html": "<div class=\"ds-offer\"><h2>Qué incluye tu web.</h2><ul><li>Una página lista para el celular</li><li>Botón de WhatsApp y mapa</li></ul><p>Desde $150</p></div>",
+      "css": ".ds-offer{max-width:420px;padding:28px 36px;border-radius:24px;background:#4a1f45;color:#fff;font-family:var(--font-body,Figtree,system-ui,sans-serif)} .ds-offer h2{margin:0 0 16px;font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-size:36px;line-height:1.08;letter-spacing:-.02em} .ds-offer ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px} .ds-offer li{display:flex;gap:10px} .ds-offer li::before{content:'';flex:none;width:6px;height:6px;margin-top:10px;border-radius:3px;background:#ffb347} .ds-offer p{margin:20px 0 0;padding-top:20px;border-top:1px solid #6b3f66;font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-weight:700;font-size:30px}"
+    },
+    {
+      "name": "Text link",
+      "kind": "custom",
+      "description": "Standalone link.",
+      "html": "<a class=\"ds-link\" href=\"#\">Ver qué incluye</a>",
+      "css": ".ds-link{color:#4a1f45;font-family:var(--font-body,Figtree,system-ui,sans-serif);font-weight:600;text-decoration-thickness:1px;text-underline-offset:.2em} .ds-link:hover{color:#321430;text-decoration-thickness:2px} .ds-link:focus-visible{outline:3px solid #4a1f45;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El estudio de barrio",
+    "overview": "Esco looks like a professional studio that happens to be around the corner: careful with details, never corporate or cold. The page is mostly white and quiet, with one serious colour (plum) carrying the brand and one warm colour (mango) reserved for the thing the visitor is meant to press. Everything is flat and firm. There are no shadows, gradients or decorative effects; surfaces are separated by a hairline or a change of background. A visitor on a phone, with little technical vocabulary, should understand what is tappable at first sight. The site ships as HTML and CSS only. Nothing in the visual system may depend on JavaScript.",
+    "keyCharacteristics": [
+      "White page, plum type and one plum panel per page for the main offer.",
+      "Mango appears only on the primary contact button and as small list markers on plum.",
+      "Flat surfaces; depth comes from hairlines and tinted backgrounds.",
+      "Large rounded cards (24px) that hold a rounded image (16px) inset by 12px.",
+      "Product renders on a pale lilac background are the only imagery."
+    ],
+    "rules": [
+      {
+        "name": "The One Mango Rule",
+        "body": "Mango fills exactly one kind of element: the button that opens WhatsApp for the main offer. Other contact buttons are plum or outlined. If two mango buttons are visible in the same viewport, one is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Mango Rule",
+        "body": "Text and icons on mango are always `ink`, never white or plum.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Rule",
+        "body": "Headings are complete sentences in sentence case that end with a full stop or a question mark. No all-caps, no small label above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Figtree is used at 400 and 600 only; Bricolage at 700 only. Emphasis comes from size and colour, not from extra weights.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Do not add `box-shadow`, blur or gradients to separate surfaces. Use a hairline or a background change.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep mango for the primary WhatsApp button and nothing larger than a button.",
+      "Do put a price or \"Con cotización\" next to every service.",
+      "Do keep images inset 12px inside 24px containers.",
+      "Do keep every tap target at least 44px tall and every text pair at 4.5:1 or better.",
+      "Do write headings as short sentences with a full stop."
+    ],
+    "donts": [
+      "Don't add shadows, gradients, glass effects or gradient text.",
+      "Don't put a small uppercase label above a heading.",
+      "Don't add a button or links to the header.",
+      "Don't set text in mango on white, or in white on mango.",
+      "Don't add JavaScript for visual behaviour.",
+      "Don't introduce a third brand colour or a new font weight."
+    ]
+  }
+}

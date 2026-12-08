@@ -1,0 +1,22 @@
+---
+import WhatsappIcon from '../assets/icons/whatsapp.svg';
+import { getWhatsappUrl } from '../config/site';
+import { getDictionary } from '../i18n';
+
+interface Props {
+  label: string;
+  /** Opening message prefilled in the chat. Falls back to the generic one. */
+  message?: string;
+  size?: 'md' | 'lg' | 'xl';
+  tone?: 'mango' | 'plum' | 'outline';
+}
+
+const t = getDictionary(Astro.currentLocale);
+const { label, message = t.contact.defaultMessage, size = 'md', tone = 'mango' } = Astro.props;
+const iconSize = { md: 20, lg: 22, xl: 24 }[size];
+---
+
+<a class:list={['btn', `btn--${size}`, `btn--${tone}`]} href={getWhatsappUrl(message)}>
+  <WhatsappIcon width={iconSize} height={iconSize} aria-hidden="true" />
+  {label}
+</a>
