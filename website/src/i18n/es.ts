@@ -98,55 +98,58 @@ export const es = {
     lead: 'Si lo haces a mano, en papel o en Excel, se puede convertir en un sistema hecho para tu negocio.',
     cta: 'Cuéntanos qué necesitas',
     whatsappMessage: 'Hola, les cuento lo que necesita mi negocio.',
+    imageAlt: 'Tablet con un catálogo de productos',
     items: [
       {
-        key: 'catalog',
         title: 'Catálogo de productos',
         description: 'Tus productos con fotos, tallas o colores y precios, fáciles de actualizar.',
-        imageAlt: 'Tablet con un catálogo de productos',
       },
       {
-        key: 'pos',
         title: 'Punto de venta',
         description: 'Cobra en el mostrador y lleva el registro de cada venta.',
-        imageAlt: 'Terminal de cobro e impresora de recibos',
       },
       {
-        key: 'inventory',
         title: 'Inventario',
         description: 'Sabe qué tienes y qué se está acabando.',
-        imageAlt: 'Cajas apiladas junto a un teléfono con la lista de existencias',
       },
       {
-        key: 'orders',
         title: 'Pedidos y citas',
         description: 'Recibe pedidos o reservas sin anotarlos a mano.',
-        imageAlt: 'Teléfono con un calendario de citas junto a una libreta',
       },
       {
-        key: 'customers',
         title: 'Clientes',
         description: 'El historial de cada cliente en un solo lugar.',
-        imageAlt: 'Laptop con una lista de clientes',
       },
       {
-        key: 'custom',
         title: 'Lo que tu negocio necesite',
         description: 'Si no está en la lista, se cotiza igual.',
-        imageAlt: 'Bloques de distintas formas armados como un conjunto',
       },
     ],
   },
   process: {
     title: 'Así trabajamos.',
-    stepLabel: 'Paso',
-    steps: [
-      { title: 'Cuentas qué necesitas', description: 'Por WhatsApp, en cuatro preguntas.' },
-      { title: 'Recibes el precio', description: 'Por escrito, con lo que incluye y lo que no.' },
-      { title: 'Ves y apruebas', description: 'Una ronda de cambios incluida.' },
+    // Shown before what the client gets at each stage.
+    deliverableLabel: 'Recibes:',
+    stages: [
+      {
+        title: 'Nos cuentas qué necesitas',
+        description: 'Por WhatsApp, en cuatro preguntas.',
+        deliverable: 'El precio por escrito, con lo que incluye y lo que no.',
+      },
+      {
+        title: 'Lo construimos',
+        description: 'Te ayudamos con los textos y usamos tus fotos si las tienes.',
+        deliverable: 'Tu trabajo para verlo antes de que se publique. Una página web sencilla está lista en 2 días.',
+      },
+      {
+        title: 'Pides cambios',
+        description: 'Nos dices qué ajustar.',
+        deliverable: 'Una ronda de cambios incluida.',
+      },
       {
         title: 'Se publica',
-        description: 'La dirección de tu página y todo lo que publiques son tuyos.',
+        description: 'Queda en línea para tus clientes.',
+        deliverable: 'La dirección de tu página y todo lo que publiques, a tu nombre.',
       },
     ],
     ctaLead: 'El primer paso es contarnos qué necesitas.',

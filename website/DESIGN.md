@@ -91,11 +91,6 @@ components:
     height: "46px"
   button-outline-hover:
     backgroundColor: "{colors.tint}"
-  card-service:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "{spacing.card-inset}"
   panel-offer:
     backgroundColor: "{colors.plum}"
     textColor: "{colors.white}"
@@ -209,16 +204,15 @@ A single centred column, 1160px wide with 24px gutters. Sections are separated
 by 88 to 96px of vertical space; the secondary services band is the only
 full-width background change.
 
-Grids are fluid, not breakpoint-driven: `repeat(auto-fit, minmax(min(100%,
-300px), 1fr))` with a 24px gap, so three cards become one column on a phone
-without a media query. The hero and section headings use wrapping flex rows.
+Sections alternate rhythm on purpose: a panel with a large image, a list of
+rows, an image beside a list, a two-column set of questions. The hero and
+section headings use wrapping flex rows.
 
 Explicit breakpoints are few: 480px (hero actions), 640px (header logo centred
-below it), 680px (example list switches from thumbnail rows to an image grid)
-and 800px (offer panel becomes two columns).
+below it), 760px (stages become two columns), 800px (offer panel becomes two columns) and
+860px (service rows and the examples section go side by side).
 
-On phones, lists of examples are compact rows with a 112px square thumbnail
-beside the text. The sticky header (69px) holds only the logo.
+The sticky header (69px) holds only the logo.
 
 Every tappable target is at least 44px tall.
 
@@ -263,11 +257,13 @@ Firm and direct: flat, solid, no shadow.
 
 ### Cards / Containers
 
-- **Service card:** white, 1px `line` border, 24px radius, 12px inset, image
-  on top at 4:3, then title, description, three bullet features and a footer
-  row with price and an outline button, separated by a hairline.
-- **Offer panel:** the same anatomy on plum with white text, mango markers and
+- **Service row:** secondary services are a list, not a card grid: a 4:3
+  image, then title, description and three bullet features, then price and an
+  outline button, with a hairline between rows. No box around a row.
+- **Offer panel:** plum, 24px radius, 12px inset, white text, mango markers and
   a mango button; image and text sit side by side from 800px. One per page.
+- **Examples:** one large image beside a plain definition list. Do not repeat
+  one tile per example.
 
 ### Links
 
@@ -279,10 +275,11 @@ and the colour darkens. Standalone links are weight 600 and 44px tall.
 A sticky white bar with a bottom hairline and the logo only: left-aligned on
 desktop, centred below 640px. It carries no links or buttons.
 
-### Steps
+### Stages
 
-Four columns, each with a 2px ink rule on top, a small "Paso N" label, a
-subtitle and one line of text. They stack on phones.
+"Así trabajamos" is a list of rows separated by hairlines: on the left what
+happens (title in the display font, plum), on the right what the client
+receives at that stage. No numbers, no "Paso N" labels, no coloured rule on top.
 
 ### Questions
 
@@ -307,6 +304,8 @@ visible; nothing is collapsed.
 - **Don't** add shadows, gradients, glass effects or gradient text.
 - **Don't** put a small uppercase label above a heading.
 - **Don't** add a button or links to the header.
+- **Don't** lay out content as a grid of identical cards, a row of numbered
+  steps, or boxes with a coloured stripe on one edge.
 - **Don't** set text in mango on white, or in white on mango.
 - **Don't** add JavaScript for visual behaviour.
 - **Don't** introduce a third brand colour or a new font weight.

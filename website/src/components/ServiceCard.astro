@@ -19,13 +19,13 @@ const { anchor, title, description, features, price, cta, whatsappMessage, image
   Astro.props;
 ---
 
-<article id={anchor} class="card">
+<article id={anchor} class="service">
   <Image
     class="picture"
     src={image}
     alt={imageAlt}
-    widths={[360, 540, 720, 1080]}
-    sizes="(min-width: 1160px) 350px, (min-width: 700px) 50vw, 100vw"
+    widths={[280, 420, 560, 840]}
+    sizes="(min-width: 860px) 260px, 100vw"
   />
   <div class="body">
     <h3>{title}</h3>
@@ -33,37 +33,50 @@ const { anchor, title, description, features, price, cta, whatsappMessage, image
     <ul class="features">
       {features.map((feature) => <li>{feature}</li>)}
     </ul>
-    <div class="foot">
-      <p class="price">{price}</p>
-      <ContactButton label={cta} message={whatsappMessage} tone="outline" />
-    </div>
+  </div>
+  <div class="foot">
+    <p class="price">{price}</p>
+    <ContactButton label={cta} message={whatsappMessage} tone="outline" />
   </div>
 </article>
 
 <style>
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 12px;
-    border: 1px solid var(--color-line);
-    border-radius: 24px;
-    background: var(--color-white);
+  /* A row in a list, not a card: no box, a hairline between services. */
+  .service {
+    display: grid;
+    gap: 20px;
+    padding-block: 32px;
+    border-top: 1px solid var(--color-tint-line);
   }
 
   .picture {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 2 / 1;
     object-fit: cover;
     border-radius: 16px;
   }
 
+  @media (min-width: 860px) {
+    .service {
+      grid-template-columns: 260px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .picture {
+      aspect-ratio: 4 / 3;
+    }
+
+    .foot {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+  }
+
   .body {
-    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 10px 12px 12px;
+    gap: 12px;
   }
 
   h3 {
@@ -75,10 +88,14 @@ const { anchor, title, description, features, price, cta, whatsappMessage, image
     color: var(--color-plum);
   }
 
+  .text-soft {
+    max-width: 52ch;
+  }
+
   .features {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     font-size: 16px;
   }
 
@@ -103,9 +120,6 @@ const { anchor, title, description, features, price, cta, whatsappMessage, image
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: auto;
-    padding-top: 18px;
-    border-top: 1px solid var(--color-line);
   }
 
   .price {

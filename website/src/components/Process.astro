@@ -9,13 +9,15 @@ const t = getDictionary(Astro.currentLocale);
   <h2 id="proceso-titulo" class="section-title">{t.process.title}</h2>
   <ol>
     {
-      t.process.steps.map((step, index) => (
+      t.process.stages.map((stage) => (
         <li>
-          <span class="step">
-            {t.process.stepLabel} {index + 1}
-          </span>
-          <h3>{step.title}</h3>
-          <p class="text-soft">{step.description}</p>
+          <div class="stage">
+            <h3>{stage.title}</h3>
+            <p class="text-soft">{stage.description}</p>
+          </div>
+          <p class="deliverable">
+            <strong>{t.process.deliverableLabel}</strong> {stage.deliverable}
+          </p>
         </li>
       ))
     }
@@ -28,21 +30,46 @@ const t = getDictionary(Astro.currentLocale);
 
 <style>
   .section-title {
-    margin-bottom: 40px;
+    margin-bottom: 28px;
   }
 
-  ol {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-    gap: 32px 40px;
-  }
-
+  /* Each stage is a line of prose: what happens on the left, what the client
+     gets on the right. Order is carried by reading order, not by numbers. */
   li {
+    display: grid;
+    gap: 6px 56px;
+    padding-block: 22px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 760px) {
+    li {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: baseline;
+    }
+  }
+
+  .stage {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding-top: 20px;
-    border-top: 2px solid var(--color-plum);
+    gap: 4px;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-plum);
+  }
+
+  .deliverable {
+    max-width: 52ch;
   }
 
   .next {
@@ -56,17 +83,5 @@ const t = getDictionary(Astro.currentLocale);
   .next p {
     font-weight: 600;
     font-size: 19px;
-  }
-
-  .step {
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--color-text-muted);
-  }
-
-  h3 {
-    font-weight: 600;
-    font-size: 20px;
-    line-height: 1.25;
   }
 </style>

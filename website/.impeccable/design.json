@@ -270,14 +270,6 @@
       "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;font-family:var(--font-body,Figtree,system-ui,sans-serif);font-weight:600;text-decoration:none;transition:background-color .15s ease-out;min-height:46px;padding:0 20px;font-size:16px;border:1.5px solid #4a1f45;color:#4a1f45;background:#fff} .ds-btn-outline:hover{background:#f6eef5} .ds-btn-outline:active{transform:translateY(1px)} .ds-btn-outline:focus-visible{ outline:3px solid #4a1f45;outline-offset:3px;}"
     },
     {
-      "name": "Service card",
-      "kind": "card",
-      "refersTo": "card-service",
-      "description": "Secondary service: image, title, description, price and outline button.",
-      "html": "<article class=\"ds-card\"><div class=\"ds-card-img\"></div><div class=\"ds-card-body\"><h3>Apps</h3><p>Una app que tus clientes abren desde el teléfono.</p><div class=\"ds-card-foot\"><strong>Con cotización</strong></div></div></article>",
-      "css": ".ds-card{display:flex;flex-direction:column;gap:12px;max-width:340px;padding:12px;border:1px solid #ede3ec;border-radius:24px;background:#fff;color:#22101f;font-family:var(--font-body,Figtree,system-ui,sans-serif)} .ds-card-img{aspect-ratio:4/3;border-radius:16px;background:#f6eef5} .ds-card-body{display:flex;flex-direction:column;gap:14px;padding:10px 12px 12px} .ds-card h3{margin:0;font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-size:27px;line-height:1.1;letter-spacing:-.02em;color:#4a1f45} .ds-card p{margin:0;color:#46323f} .ds-card-foot{padding-top:18px;border-top:1px solid #ede3ec;font-size:20px}"
-    },
-    {
       "name": "Offer panel",
       "kind": "card",
       "refersTo": "panel-offer",
