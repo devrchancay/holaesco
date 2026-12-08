@@ -1,4 +1,8 @@
-# Cloudflare Pages project. The site is static: Pages serves the build output.
+# Cloudflare Workers static assets: the site is static, so the Worker has no
+# script and Cloudflare serves the build output directly.
 name = "holaesco"
-pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

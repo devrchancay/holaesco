@@ -21,22 +21,23 @@ pages ship no JavaScript.
 - `src/components/`: one component per page section.
 - `src/pages/robots.txt.ts`: `robots.txt`, generated from the site URL.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers static assets)
 
-The site is static, so Pages only serves `dist/`. Two ways to publish:
+The site is static: `wrangler.toml` tells Cloudflare to serve `dist/` as static
+assets, with `404.html` for unknown paths. Two ways to publish:
 
-- Git integration: connect the repository in the Cloudflare dashboard with root
-  directory `website`, build command `pnpm build` and output directory `dist`.
+- Git integration (Workers Builds): in the Cloudflare dashboard set root
+  directory `website`, build command `pnpm build` and deploy command
+  `npx wrangler deploy`. The project name must match `name` in `wrangler.toml`.
   Node comes from `.node-version`, pnpm from `packageManager` in `package.json`.
-- Direct upload: `pnpm run deploy` builds and uploads `dist/` with Wrangler
-  (asks for a Cloudflare login the first time). The project name is in
-  `wrangler.toml`.
+- From this machine: `pnpm run deploy` builds and deploys with Wrangler (asks
+  for a Cloudflare login the first time).
 
 `public/_headers` sets long-lived caching for the hashed files under `/_astro/`.
 
 ## Pending before launch
 
-- Buy `holaesco.com` and attach it to the Pages project as a custom domain.
+- Buy `holaesco.com` and attach it to the Cloudflare project as a custom domain.
   `SITE_URL` in `astro.config.mjs` already points to it.
 - Fill the social URLs in `src/config/site.ts`; profiles without a URL are not
   shown.

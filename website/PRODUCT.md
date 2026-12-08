@@ -61,7 +61,7 @@ Confirmed by the owner on 2026-12-08:
 - Payment: bank transfer or credit card.
 - The website price goes up with more sections and with integrations with
   other systems.
-- Hosting is Cloudflare Pages.
+- Hosting is Cloudflare (Workers static assets).
 
 Undecided, do not invent:
 

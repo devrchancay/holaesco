@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "deploy": "astro build && pnpm dlx wrangler pages deploy"
+    "deploy": "astro build && pnpm dlx wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

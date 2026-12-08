@@ -3,7 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Production origin. Drives canonical URLs, Open Graph, robots.txt and the sitemap.
-// Confirmed domain; not bought yet, so the site first goes live on *.pages.dev.
+// Confirmed domain; not bought yet, so the site first goes live on *.workers.dev.
 const SITE_URL = 'https://holaesco.com';
 
 // https://astro.build/config
