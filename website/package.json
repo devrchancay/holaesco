@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "og": "node scripts/generate-og.mjs",
     "astro": "astro",
     "deploy": "astro build && pnpm dlx wrangler deploy"
   },
@@ -19,6 +20,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^1.3.4",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@11.24.0"

@@ -1,6 +1,7 @@
 ---
-import { Font, getImage } from 'astro:assets';
-import ogSource from '../assets/images/hero-devices.webp';
+import { Font } from 'astro:assets';
+// Drawn by scripts/generate-og.mjs (`pnpm og`).
+import ogImage from '../assets/og.png';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { siteConfig } from '../config/site';
@@ -22,14 +23,6 @@ const locale = Astro.currentLocale ?? DEFAULT_LOCALE;
 const t = getDictionary(locale);
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const ogImage = await getImage({
-  src: ogSource,
-  width: 1200,
-  height: 630,
-  fit: 'cover',
-  layout: 'none',
-  format: 'jpg',
-});
 const ogImageUrl = new URL(ogImage.src, Astro.site);
 
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredData });
