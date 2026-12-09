@@ -180,7 +180,7 @@ export const es = {
       {
         question: '¿Cómo empiezo?',
         answer:
-          'Nos escribes por WhatsApp, respondes cuatro preguntas sobre tu negocio y te enviamos el precio por escrito. Te ayudamos con los textos; si tienes fotos de tu negocio, mejor.',
+          'Nos escribes por WhatsApp y respondes cuatro preguntas: cómo se llama tu negocio y a qué se dedica; qué necesitas (una página web, una app, un sistema o un asistente con IA); qué quieres que haga, como mostrar productos, recibir pedidos o reservas; y si ya tienes textos, fotos, logo o dominio. Con eso te enviamos el precio por escrito. Te ayudamos con los textos; si tienes fotos de tu negocio, mejor.',
       },
       {
         question: '¿Necesito saber de tecnología?',
