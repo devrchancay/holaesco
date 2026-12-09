@@ -4,7 +4,7 @@ export const es = {
     title: 'Esco · Página web para tu negocio desde $100, apps, sistemas e IA',
     description:
       'Webs, apps, sistemas a medida e IA para negocios pequeños. Precio claro por escrito, trabajo entregado y empiezas por WhatsApp.',
-    ogImageAlt: 'Una web, un sistema y un chat de Esco en laptop, tablet y teléfonos',
+    ogImageAlt: 'Esco: la página web de tu negocio, desde $100. Webs, apps, sistemas e IA.',
   },
   common: {
     skipToContent: 'Saltar al contenido',
