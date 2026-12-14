@@ -172,7 +172,7 @@ export const es = {
       {
         question: '¿Qué es el kit que viene con la página?',
         answer:
-          'Un documento hecho con los datos de tu negocio, incluido en el precio, que recibes por WhatsApp junto con tu página. Trae respuestas listas para WhatsApp, un mes de publicaciones para tus redes, textos para pedirle ayuda a un asistente como ChatGPT, una guía para aparecer en Google Maps y códigos QR para imprimir.',
+          'Un documento hecho con los datos de tu negocio, incluido en el precio, que recibes por WhatsApp junto con tu página. Trae respuestas listas para WhatsApp, un mes de publicaciones para tus redes, instrucciones para que ChatGPT o Claude escriban con los datos de tu negocio, una guía para aparecer en Google Maps y códigos QR para imprimir.',
       },
       {
         question: '¿Cómo pago?',

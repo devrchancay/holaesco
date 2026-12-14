@@ -60,8 +60,10 @@ Confirmed by the owner on 2026-12-08:
 - Every website comes with a kit personalised with the client's data, included
   in the price and sent as a PDF over WhatsApp (decided by the owner on
   2026-12-14). It is built from `kit/` at the repository root: WhatsApp
-  replies, a month of posts, instructions for an AI assistant, a Google Maps
-  guide and printable QR codes.
+  replies, a month of posts, a Google Maps guide, printable QR codes, and a
+  skill (plus plain instructions) that teaches an AI assistant the business so
+  it can draft text for the owner. The kit's assistant does not answer the
+  business's customers by itself; that is the AI assistant service.
 - There is no monthly plan.
 - Payment: bank transfer or credit card.
 - The website price goes up with more sections and with integrations with
