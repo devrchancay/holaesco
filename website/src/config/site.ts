@@ -8,6 +8,16 @@ export const siteConfig = {
   themeColor: '#4A1F45',
   /** International format, digits only, e.g. "593987654321". */
   whatsappNumber: '593963245642',
+  /** Where the business sells. Drives the page language tag and structured data. */
+  market: {
+    /** ISO 3166-1 alpha-2. */
+    countryCode: 'EC',
+    countryName: 'Ecuador',
+    /** ISO 4217. Ecuador uses the US dollar. */
+    currency: 'USD',
+  },
+  /** Lowest price of the lead offer (a simple website), in `market.currency`. */
+  startingPrice: 100,
   social: {
     instagram: '',
     facebook: '',
@@ -34,6 +44,14 @@ export function getWhatsappUrl(message?: string): string {
     return url;
   }
   return `${url}?text=${encodeURIComponent(message)}`;
+}
+
+/** Phone number in E.164 format for structured data, or undefined while not configured. */
+export function getPhoneNumber(): string | undefined {
+  if (!siteConfig.whatsappNumber) {
+    return undefined;
+  }
+  return `+${siteConfig.whatsappNumber}`;
 }
 
 /** Profile URLs that are actually configured, for structured data. */

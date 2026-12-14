@@ -6,7 +6,8 @@ import Process from '../components/Process.astro';
 import Services from '../components/Services.astro';
 import WebOffer from '../components/WebOffer.astro';
 import Work from '../components/Work.astro';
-import { getSocialUrls, siteConfig } from '../config/site';
+import ogImage from '../assets/og.png';
+import { getPhoneNumber, getSocialUrls, getWhatsappUrl, siteConfig } from '../config/site';
 import { DEFAULT_LOCALE, getDictionary, isPlaceholder } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -16,11 +17,21 @@ const t = getDictionary(locale);
 const siteUrl = new URL('/', Astro.site).href;
 const organizationId = `${siteUrl}#organization`;
 const socialUrls = getSocialUrls();
+const phoneNumber = getPhoneNumber();
+const { market, startingPrice } = siteConfig;
+const languageTag = `${locale}-${market.countryCode}`;
+const country = { '@type': 'Country', name: market.countryName };
 // Placeholder answers are shown on the page but never published as structured data.
 // The website is the lead offer; the other three services follow it on the page.
 const offeredServices = [
-  { title: t.webOffer.name, description: t.webOffer.description, anchor: t.webOffer.anchor },
-  ...t.services.items,
+  {
+    title: t.webOffer.name,
+    description: t.webOffer.description,
+    anchor: t.webOffer.anchor,
+    // Only the website has a published starting price; the rest is quoted.
+    minPrice: startingPrice,
+  },
+  ...t.services.items.map((item) => ({ ...item, minPrice: undefined })),
 ];
 const answeredQuestions = t.faq.items.filter((item) => !isPlaceholder(item.answer));
 
@@ -31,13 +42,37 @@ const structuredData = [
     name: siteConfig.name,
     url: siteUrl,
     description: t.meta.description,
-    logo: new URL('/favicon.svg', Astro.site).href,
+    // Raster logo drawn by scripts/generate-icons.mjs; search engines do not take SVG here.
+    logo: new URL('/logo.png', Astro.site).href,
+    image: new URL(ogImage.src, Astro.site).href,
+    ...(phoneNumber && { telephone: phoneNumber }),
+    address: { '@type': 'PostalAddress', addressCountry: market.countryCode },
+    areaServed: country,
+    priceRange: `${market.currency} ${startingPrice}+`,
+    ...(phoneNumber && {
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        telephone: phoneNumber,
+        url: getWhatsappUrl(),
+        areaServed: market.countryCode,
+        availableLanguage: locale,
+      },
+    }),
     ...(socialUrls.length > 0 && { sameAs: socialUrls }),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: siteConfig.name,
       itemListElement: offeredServices.map((service) => ({
         '@type': 'Offer',
+        areaServed: country,
+        ...(service.minPrice !== undefined && {
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            minPrice: service.minPrice,
+            priceCurrency: market.currency,
+          },
+        }),
         itemOffered: {
           '@type': 'Service',
           name: service.title,
@@ -52,13 +87,13 @@ const structuredData = [
     '@id': `${siteUrl}#website`,
     name: siteConfig.name,
     url: siteUrl,
-    inLanguage: locale,
+    inLanguage: languageTag,
     publisher: { '@id': organizationId },
   },
   {
     '@type': 'FAQPage',
     '@id': `${siteUrl}#faq`,
-    inLanguage: locale,
+    inLanguage: languageTag,
     mainEntity: answeredQuestions.map((item) => ({
       '@type': 'Question',
       name: item.question,

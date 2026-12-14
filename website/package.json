@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "og": "node scripts/generate-og.mjs",
+    "icons": "node scripts/generate-icons.mjs",
     "astro": "astro",
     "deploy": "astro build && pnpm dlx wrangler deploy"
   },
