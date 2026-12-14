@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T23:00:00Z",
+  "generatedAt": "2026-12-14T15:30:00Z",
   "title": "Design System: Esco",
   "extensions": {
     "colorMeta": {
@@ -172,6 +172,34 @@
           "oklch(95% 0.011 335)"
         ]
       },
+      "plum-raised": {
+        "role": "primary",
+        "displayName": "Ciruela elevada",
+        "tonalRamp": [
+          "oklch(15% 0.042 335)",
+          "oklch(27% 0.07 335)",
+          "oklch(40% 0.07 335)",
+          "oklch(53% 0.063 335)",
+          "oklch(66% 0.049 335)",
+          "oklch(78% 0.035 335)",
+          "oklch(88% 0.021 335)",
+          "oklch(95% 0.011 335)"
+        ]
+      },
+      "plum-outline": {
+        "role": "neutral",
+        "displayName": "Contorno ciruela",
+        "tonalRamp": [
+          "oklch(15% 0.042 335)",
+          "oklch(27% 0.07 335)",
+          "oklch(40% 0.07 335)",
+          "oklch(53% 0.063 335)",
+          "oklch(66% 0.049 335)",
+          "oklch(78% 0.035 335)",
+          "oklch(88% 0.021 335)",
+          "oklch(95% 0.011 335)"
+        ]
+      },
       "white": {
         "role": "neutral",
         "displayName": "Blanco",
@@ -196,13 +224,17 @@
         "displayName": "Headline",
         "purpose": "One per section."
       },
+      "call-to-action": {
+        "displayName": "Call to action",
+        "purpose": "The footer sentence only."
+      },
       "title": {
         "displayName": "Title",
-        "purpose": "Service card names and the offer price."
+        "purpose": "Service card names, stage titles and the offer price."
       },
       "subtitle": {
         "displayName": "Subtitle",
-        "purpose": "FAQ questions, step titles, item names, card prices."
+        "purpose": "FAQ questions, item names, card prices, large button labels."
       },
       "lead": {
         "displayName": "Lead",
@@ -214,7 +246,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Step numbers, reassurance note, footer tagline."
+        "purpose": "Reassurance note, offer note, footer tagline."
       }
     },
     "shadows": [],

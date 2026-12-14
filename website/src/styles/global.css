@@ -2,7 +2,11 @@
   --color-plum: #4a1f45;
   --color-plum-dark: #321430;
   --color-plum-line: #6b3f66;
+  /* Controls that sit on plum: a slightly lighter fill and an outline that clears 3:1. */
+  --color-plum-raised: #5c2c56;
+  --color-plum-outline: #b79ab4;
   --color-mango: #ffb347;
+  --color-mango-hover: #ffa424;
   --color-ink: #22101f;
   --color-text-soft: #46323f;
   --color-text-muted: #5f4a5c;
@@ -41,7 +45,7 @@ body {
   background: var(--color-white);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.55;
 }
 
@@ -116,7 +120,7 @@ a:hover {
 .section-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(30px, 3.6vw, 44px);
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
@@ -171,19 +175,19 @@ a:hover {
 .btn--md {
   min-height: 46px;
   padding: 0 20px;
-  font-size: 16px;
+  font-size: 1.0625rem;
 }
 
 .btn--lg {
   min-height: 54px;
   padding: 0 28px;
-  font-size: 18px;
+  font-size: 1.1875rem;
 }
 
 .btn--xl {
   min-height: 58px;
   padding: 0 30px;
-  font-size: 19px;
+  font-size: 1.1875rem;
 }
 
 .btn--plum,
@@ -203,7 +207,7 @@ a:hover {
 }
 
 .btn--mango:hover {
-  background: #ffa424;
+  background: var(--color-mango-hover);
 }
 
 .btn--outline {

@@ -61,11 +61,12 @@ Confirmed by the owner on 2026-12-08:
 - Payment: bank transfer or credit card.
 - The website price goes up with more sections and with integrations with
   other systems.
-- Hosting is Cloudflare (Workers static assets).
+- Hosting is Cloudflare (Workers static assets). The site is live at
+  `https://holaesco.com` (since 2026-12-14).
+- Esco serves the whole of Ecuador; everything is coordinated over WhatsApp.
 
 Undecided, do not invent:
 
-- Nothing else about the domain: `holaesco.com` is confirmed but not bought yet.
 - The social profile URLs (`src/config/site.ts`).
 - Delivery times for anything other than a simple website.
 
