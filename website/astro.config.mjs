@@ -3,13 +3,13 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Production origin. Drives canonical URLs, Open Graph, robots.txt and the sitemap.
-// Confirmed domain; not bought yet, so the site first goes live on *.workers.dev.
 const SITE_URL = 'https://holaesco.com';
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
-  integrations: [sitemap()],
+  // The site is rebuilt only when it changes, so the build date is the last change.
+  integrations: [sitemap({ lastmod: new Date() })],
 
   // Spanish only for now. Add a locale here and a dictionary in src/i18n to grow.
   i18n: {
@@ -45,13 +45,19 @@ export default defineConfig({
     layout: 'constrained',
   },
 
-  // The page ships no JavaScript, so the policy can forbid scripts outright.
+  // The page ships no JavaScript of its own. The only script allowed is the
+  // Cloudflare Web Analytics beacon, which Cloudflare injects at the edge and
+  // which reports to cloudflareinsights.com.
   security: {
     csp: {
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com'],
+      },
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
+        "connect-src 'self' https://cloudflareinsights.com",
         "base-uri 'self'",
         "form-action 'none'",
         "object-src 'none'",

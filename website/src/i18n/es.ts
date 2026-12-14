@@ -1,22 +1,30 @@
 /** Spanish dictionary. Keys are English, values are the product copy. */
 export const es = {
   meta: {
-    title: 'Esco · Página web para tu negocio desde $100, apps, sistemas e IA',
+    title: 'Esco · Páginas web para negocios en Ecuador, desde $100',
     description:
-      'Webs, apps, sistemas a medida e IA para negocios pequeños. Precio claro por escrito, trabajo entregado y empiezas por WhatsApp.',
+      'Páginas web, apps, sistemas a medida e IA para negocios pequeños en todo Ecuador. Precio claro por escrito y empiezas por WhatsApp.',
     ogImageAlt: 'Esco: la página web de tu negocio, desde $100. Webs, apps, sistemas e IA.',
   },
   common: {
     skipToContent: 'Saltar al contenido',
     home: 'Esco, inicio',
+    navLabel: 'Secciones',
   },
+  // Header links to the sections of the home page.
+  nav: [
+    { label: 'Webs', anchor: 'webs' },
+    { label: 'Cómo trabajamos', anchor: 'proceso' },
+    { label: 'Apps, sistemas e IA', anchor: 'servicios' },
+    { label: 'Preguntas', anchor: 'preguntas' },
+  ],
   contact: {
     // Opening message prefilled in the WhatsApp chat when no specific one applies.
     defaultMessage: 'Hola, quiero información para mi negocio.',
   },
   hero: {
     title: 'La página web de tu negocio, desde $100.',
-    lead: 'Te damos el precio por escrito antes de empezar y lo coordinamos todo por WhatsApp. También hacemos apps, sistemas e IA.',
+    lead: 'Te damos el precio por escrito antes de empezar y lo coordinamos todo por WhatsApp, en todo Ecuador. También hacemos apps, sistemas e IA.',
     primaryCta: 'Empezar por WhatsApp',
     reassurance: 'Preguntar es gratis y no te compromete a nada.',
     secondaryCta: 'Ver qué incluye',
@@ -183,6 +191,11 @@ export const es = {
           'Nos escribes por WhatsApp y respondes cuatro preguntas: cómo se llama tu negocio y a qué se dedica; qué necesitas (una página web, una app, un sistema o un asistente con IA); qué quieres que haga, como mostrar productos, recibir pedidos o reservas; y si ya tienes textos, fotos, logo o dominio. Con eso te enviamos el precio por escrito. Te ayudamos con los textos; si tienes fotos de tu negocio, mejor.',
       },
       {
+        question: '¿Atienden en mi ciudad?',
+        answer:
+          'Sí. Trabajamos con negocios de todo Ecuador. Todo se coordina por WhatsApp, así que no importa en qué ciudad estés.',
+      },
+      {
         question: '¿Necesito saber de tecnología?',
         answer: 'No. Tú cuentas cómo trabaja tu negocio y nosotros nos encargamos del resto.',
       },
@@ -215,7 +228,7 @@ export const es = {
     title: 'Cuéntanos qué necesita tu negocio.',
     lead: 'Te contestamos por WhatsApp. Preguntar es gratis y no te compromete a nada.',
     cta: 'Escribir por WhatsApp',
-    tagline: 'Esco · Webs, apps, sistemas e IA',
+    tagline: 'Esco · Webs, apps, sistemas e IA en todo Ecuador',
     socialLabel: 'Redes sociales',
   },
   notFound: {

@@ -11,11 +11,14 @@ pages ship no JavaScript.
 | `pnpm build`   | Build the production site into `dist/`   |
 | `pnpm preview` | Serve the production build locally       |
 | `pnpm check`   | Type-check `.astro` and `.ts` files      |
+| `pnpm og`      | Redraw the Open Graph image              |
+| `pnpm icons`   | Redraw the raster icons from the favicon |
 
 ## Where things live
 
 - `astro.config.mjs`: site URL, i18n, fonts, image defaults, CSP, sitemap.
-- `src/config/site.ts`: business data (WhatsApp number, social profiles).
+- `src/config/site.ts`: business data (WhatsApp number, social profiles, the
+  country the business sells in and the starting price).
 - `src/i18n/es.ts`: all copy. Keys are English, values are Spanish.
 - `src/layouts/BaseLayout.astro`: `<head>`, SEO tags and JSON-LD.
 - `src/components/`: one component per page section.
@@ -33,12 +36,23 @@ assets, with `404.html` for unknown paths. Two ways to publish:
 - From this machine: `pnpm run deploy` builds and deploys with Wrangler (asks
   for a Cloudflare login the first time).
 
-`public/_headers` sets long-lived caching for the hashed files under `/_astro/`.
+`public/_headers` sets long-lived caching for the hashed files under `/_astro/`
+and the security headers, HSTS included.
+
+## SEO
+
+- The country in `siteConfig.market` drives the `lang` tag (`es-EC`),
+  `og:locale` and the `areaServed`, address and currency in the JSON-LD.
+- `public/favicon.ico`, `apple-touch-icon.png` and `logo.png` are generated from
+  `public/favicon.svg` with `pnpm icons`; commit them after changing the mark.
+- Cloudflare Web Analytics injects its beacon at the edge. The CSP in
+  `astro.config.mjs` allows that script and its reporting endpoint and nothing
+  else.
+- Redirecting `http://` to `https://` is a Cloudflare zone setting ("Always Use
+  HTTPS"), not something this repository controls.
 
 ## Pending before launch
 
-- Buy `holaesco.com` and attach it to the Cloudflare project as a custom domain.
-  `SITE_URL` in `astro.config.mjs` already points to it.
 - Fill the social URLs in `src/config/site.ts`; profiles without a URL are not
   shown.
 - Replace `[PILOTO 1]` and `[PILOTO 2]` in `src/i18n/es.ts`; the "Trabajos"

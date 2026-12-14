@@ -25,11 +25,14 @@ const t = getDictionary(locale);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage.src, Astro.site);
 
+// Language plus the country the business sells in, e.g. "es-EC".
+const languageTag = `${locale}-${siteConfig.market.countryCode}`;
+
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredData });
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={languageTag}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,12 +41,15 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': stru
     <link rel="canonical" href={canonicalUrl} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content={siteConfig.themeColor} />
+    <!-- favicon.ico, apple-touch-icon.png and logo.png are drawn by scripts/generate-icons.mjs. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:locale" content={locale} />
+    <meta property="og:locale" content={languageTag.replace('-', '_')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />

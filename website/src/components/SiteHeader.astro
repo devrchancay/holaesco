@@ -10,6 +10,9 @@ const t = getDictionary(Astro.currentLocale);
     <a class="home" href="/" aria-label={t.common.home}>
       <Logo width={104} height={26} aria-hidden="true" />
     </a>
+    <nav class="sections" aria-label={t.common.navLabel}>
+      {t.nav.map((link) => <a href={`/#${link.anchor}`}>{link.label}</a>)}
+    </nav>
   </div>
 </header>
 
@@ -25,13 +28,42 @@ const t = getDictionary(Astro.currentLocale);
   .bar {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 24px;
     padding-block: 12px;
   }
 
-  /* Phones: the logo sits centred. */
-  @media (max-width: 640px) {
+  .sections {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .sections a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text-soft);
+    text-decoration: none;
+  }
+
+  .sections a:hover {
+    background: var(--color-tint);
+    color: var(--color-plum);
+  }
+
+  /* Narrow screens: the links do not fit beside the logo, which sits centred. */
+  @media (max-width: 760px) {
     .bar {
       justify-content: center;
+    }
+
+    .sections {
+      display: none;
     }
   }
 
