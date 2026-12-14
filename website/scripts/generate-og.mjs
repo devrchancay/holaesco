@@ -215,8 +215,8 @@ function card(spec) {
 const CARDS = [
   {
     name: 'og',
-    alt: 'Esco: la página web de tu negocio, desde $100. Webs, apps, sistemas e IA.',
-    headline: [[['La página web']], [['de tu negocio,']], [['desde'], ['$100.', 'mark']]],
+    alt: 'Esco: la página web de tu negocio, desde US$100. Webs, apps, sistemas e IA.',
+    headline: [[['La página web']], [['de tu negocio,']], [['desde'], ['US$100.', 'mark']]],
     meta: ['Webs', 'Apps', 'Sistemas', 'IA'],
     byline: ['Precio por escrito', 'Empiezas por WhatsApp'],
   },

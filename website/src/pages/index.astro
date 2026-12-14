@@ -19,8 +19,6 @@ const organizationId = `${siteUrl}#organization`;
 const socialUrls = getSocialUrls();
 const phoneNumber = getPhoneNumber();
 const { market, startingPrice } = siteConfig;
-const languageTag = `${locale}-${market.countryCode}`;
-const country = { '@type': 'Country', name: market.countryName };
 // Placeholder answers are shown on the page but never published as structured data.
 // The website is the lead offer; the other three services follow it on the page.
 const offeredServices = [
@@ -46,8 +44,7 @@ const structuredData = [
     logo: new URL('/logo.png', Astro.site).href,
     image: new URL(ogImage.src, Astro.site).href,
     ...(phoneNumber && { telephone: phoneNumber }),
-    address: { '@type': 'PostalAddress', addressCountry: market.countryCode },
-    areaServed: country,
+    address: { '@type': 'PostalAddress', addressCountry: market.baseCountryCode },
     priceRange: `${market.currency} ${startingPrice}+`,
     ...(phoneNumber && {
       contactPoint: {
@@ -55,7 +52,6 @@ const structuredData = [
         contactType: 'sales',
         telephone: phoneNumber,
         url: getWhatsappUrl(),
-        areaServed: market.countryCode,
         availableLanguage: locale,
       },
     }),
@@ -65,7 +61,6 @@ const structuredData = [
       name: siteConfig.name,
       itemListElement: offeredServices.map((service) => ({
         '@type': 'Offer',
-        areaServed: country,
         ...(service.minPrice !== undefined && {
           priceSpecification: {
             '@type': 'PriceSpecification',
@@ -87,13 +82,13 @@ const structuredData = [
     '@id': `${siteUrl}#website`,
     name: siteConfig.name,
     url: siteUrl,
-    inLanguage: languageTag,
+    inLanguage: locale,
     publisher: { '@id': organizationId },
   },
   {
     '@type': 'FAQPage',
     '@id': `${siteUrl}#faq`,
-    inLanguage: languageTag,
+    inLanguage: locale,
     mainEntity: answeredQuestions.map((item) => ({
       '@type': 'Question',
       name: item.question,

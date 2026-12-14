@@ -1,6 +1,6 @@
 ---
 name: Esco
-description: Marketing site for Esco. Websites, apps, systems and AI for small local businesses in Ecuador.
+description: Marketing site for Esco. Websites, apps, systems and AI for small local businesses in Spanish-speaking countries.
 colors:
   plum: "#4a1f45"
   plum-dark: "#321430"
