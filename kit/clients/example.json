@@ -1,0 +1,17 @@
+{
+  "businessName": "Panadería La Espiga",
+  "businessType": "panadería",
+  "description": "Pan artesanal y repostería horneados cada mañana.",
+  "location": "Calle Bolívar 214, frente al parque central",
+  "hours": "de lunes a sábado, de 6:30 a 19:00",
+  "whatsappNumber": "593900000000",
+  "websiteUrl": "https://laespiga.example",
+  "paymentMethods": "efectivo, transferencia y tarjeta",
+  "delivery": "Entregamos a domicilio en el centro; los pedidos grandes se hacen con un día de anticipación.",
+  "tone": "cercano y amable, como quien atiende en el mostrador",
+  "products": [
+    { "name": "Pan de masa madre", "price": "US$3,50", "description": "Hogaza de 600 g, corteza crujiente." },
+    { "name": "Torta de chocolate", "price": "US$18", "description": "Para 12 porciones, por encargo." },
+    { "name": "Caja de 12 pasteles surtidos", "price": "US$9", "description": "Dulces y salados." }
+  ]
+}

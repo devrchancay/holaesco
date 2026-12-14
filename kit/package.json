@@ -1,0 +1,19 @@
+{
+  "name": "esco-business-kit",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Builds the personalised kit Esco delivers with every website.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "marked": "^16.0.0",
+    "mustache": "^4.2.0",
+    "qrcode": "^1.5.4"
+  },
+  "packageManager": "pnpm@11.24.0"
+}

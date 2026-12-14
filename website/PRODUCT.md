@@ -57,6 +57,11 @@ Confirmed by the owner on 2026-12-08:
 - The $100 website has up to 3 sections; Esco helps write the texts and uses the
   client's photos when they have them.
 - A simple website is delivered in 2 days.
+- Every website comes with a kit personalised with the client's data, included
+  in the price and sent as a PDF over WhatsApp (decided by the owner on
+  2026-12-14). It is built from `kit/` at the repository root: WhatsApp
+  replies, a month of posts, instructions for an AI assistant, a Google Maps
+  guide and printable QR codes.
 - There is no monthly plan.
 - Payment: bank transfer or credit card.
 - The website price goes up with more sections and with integrations with

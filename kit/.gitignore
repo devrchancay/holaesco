@@ -1,0 +1,5 @@
+node_modules/
+# Generated kits and real client data stay on the machine that builds them.
+out/
+clients/*
+!clients/example.json
