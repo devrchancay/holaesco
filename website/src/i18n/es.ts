@@ -33,6 +33,7 @@ export const es = {
       'Te ayudamos a escribir los textos',
       'Con tus fotos, si las tienes: se ve mejor',
       'Botón de WhatsApp y mapa',
+      'Un kit con textos listos para tu negocio',
     ],
     note: 'El precio sube con más secciones o si hay que conectarla con otros sistemas. La dirección de tu página (tunegocio.com) se paga aparte y queda a tu nombre.',
     price: 'Desde US$100',
@@ -149,7 +150,7 @@ export const es = {
       {
         title: 'Se publica',
         description: 'Queda en línea para tus clientes.',
-        deliverable: 'La dirección de tu página y todo lo que publiques, a tu nombre.',
+        deliverable: 'La dirección de tu página y todo lo que publiques, a tu nombre. Y el kit para tu negocio.',
       },
     ],
     ctaLead: 'El primer paso es contarnos qué necesitas.',
@@ -167,6 +168,11 @@ export const es = {
         question: '¿Cuánto cuesta?',
         answer:
           'Una página web sencilla, de hasta 3 secciones, empieza en US$100. El precio sube si necesitas más secciones o conectarla con otros sistemas. Las apps, los sistemas y la IA se cotizan según lo que necesites. En todos los casos recibes el precio por escrito antes de empezar.',
+      },
+      {
+        question: '¿Qué es el kit que viene con la página?',
+        answer:
+          'Un documento hecho con los datos de tu negocio, incluido en el precio, que recibes por WhatsApp junto con tu página. Trae respuestas listas para WhatsApp, un mes de publicaciones para tus redes, instrucciones para que ChatGPT o Claude escriban con los datos de tu negocio, una guía para aparecer en Google Maps y códigos QR para imprimir.',
       },
       {
         question: '¿Cómo pago?',
