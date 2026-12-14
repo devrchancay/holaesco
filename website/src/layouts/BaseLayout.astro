@@ -25,14 +25,11 @@ const t = getDictionary(locale);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage.src, Astro.site);
 
-// Language plus the country the business sells in, e.g. "es-EC".
-const languageTag = `${locale}-${siteConfig.market.countryCode}`;
-
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredData });
 ---
 
 <!doctype html>
-<html lang={languageTag}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,7 +46,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': stru
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:locale" content={languageTag.replace('-', '_')} />
+    <meta property="og:locale" content={siteConfig.market.openGraphLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />

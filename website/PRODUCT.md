@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Owners of small local businesses in Ecuador: shops, restaurants, practices and
+Owners of small local businesses in Spanish-speaking countries: shops, restaurants, practices and
 neighbourhood or city services. They sell and answer customers through WhatsApp
 and social networks today, usually with no website or system of their own. They
 are not technical: words such as "dominio" need plain-language explanations.
@@ -63,7 +63,11 @@ Confirmed by the owner on 2026-12-08:
   other systems.
 - Hosting is Cloudflare (Workers static assets). The site is live at
   `https://holaesco.com` (since 2026-12-14).
-- Esco serves the whole of Ecuador; everything is coordinated over WhatsApp.
+- Esco serves Spanish speakers in any country (decided by the owner on
+  2026-12-14); everything is coordinated over WhatsApp. Esco operates from
+  Ecuador.
+- Prices are in US dollars and written `US$`, because `$` means pesos in much
+  of Latin America.
 
 Undecided, do not invent:
 
@@ -78,7 +82,7 @@ Undecided, do not invent:
 - Voice: direct, short sentences, no jargon, first person plural ("te
   contestamos", "cuéntanos"). Decided by the owner on 2026-12-08: the site
   speaks as a team and shows no personal name or photo.
-- Location shown: Ecuador, no city.
+- Location shown: none. The site addresses Spanish speakers in any country.
 - Asking for a quote is free and carries no commitment; the site says so next
   to its main contact buttons.
 

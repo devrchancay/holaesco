@@ -1,10 +1,10 @@
 /** Spanish dictionary. Keys are English, values are the product copy. */
 export const es = {
   meta: {
-    title: 'Esco · Páginas web para negocios en Ecuador, desde $100',
+    title: 'Esco · Páginas web para tu negocio, desde US$100',
     description:
-      'Páginas web, apps, sistemas a medida e IA para negocios pequeños en todo Ecuador. Precio claro por escrito y empiezas por WhatsApp.',
-    ogImageAlt: 'Esco: la página web de tu negocio, desde $100. Webs, apps, sistemas e IA.',
+      'Páginas web, apps, sistemas a medida e IA para negocios pequeños, en español y desde cualquier país. Precio claro por escrito y empiezas por WhatsApp.',
+    ogImageAlt: 'Esco: la página web de tu negocio, desde US$100. Webs, apps, sistemas e IA.',
   },
   common: {
     skipToContent: 'Saltar al contenido',
@@ -15,8 +15,8 @@ export const es = {
     defaultMessage: 'Hola, quiero información para mi negocio.',
   },
   hero: {
-    title: 'La página web de tu negocio, desde $100.',
-    lead: 'Te damos el precio por escrito antes de empezar y lo coordinamos todo por WhatsApp, en todo Ecuador. También hacemos apps, sistemas e IA.',
+    title: 'La página web de tu negocio, desde US$100.',
+    lead: 'Te damos el precio por escrito antes de empezar y lo coordinamos todo por WhatsApp, desde cualquier país. También hacemos apps, sistemas e IA.',
     primaryCta: 'Empezar por WhatsApp',
     reassurance: 'Preguntar es gratis y no te compromete a nada.',
     secondaryCta: 'Ver qué incluye',
@@ -35,7 +35,7 @@ export const es = {
       'Botón de WhatsApp y mapa',
     ],
     note: 'El precio sube con más secciones o si hay que conectarla con otros sistemas. La dirección de tu página (tunegocio.com) se paga aparte y queda a tu nombre.',
-    price: 'Desde $100',
+    price: 'Desde US$100',
     cta: 'Quiero mi web',
     whatsappMessage: 'Hola, quiero una página web para mi negocio.',
     imageAlt: 'Laptop con la página web de un negocio',
@@ -166,7 +166,7 @@ export const es = {
       {
         question: '¿Cuánto cuesta?',
         answer:
-          'Una página web sencilla, de hasta 3 secciones, empieza en $100. El precio sube si necesitas más secciones o conectarla con otros sistemas. Las apps, los sistemas y la IA se cotizan según lo que necesites. En todos los casos recibes el precio por escrito antes de empezar.',
+          'Una página web sencilla, de hasta 3 secciones, empieza en US$100. El precio sube si necesitas más secciones o conectarla con otros sistemas. Las apps, los sistemas y la IA se cotizan según lo que necesites. En todos los casos recibes el precio por escrito antes de empezar.',
       },
       {
         question: '¿Cómo pago?',
@@ -183,9 +183,9 @@ export const es = {
           'Nos escribes por WhatsApp y respondes cuatro preguntas: cómo se llama tu negocio y a qué se dedica; qué necesitas (una página web, una app, un sistema o un asistente con IA); qué quieres que haga, como mostrar productos, recibir pedidos o reservas; y si ya tienes textos, fotos, logo o dominio. Con eso te enviamos el precio por escrito. Te ayudamos con los textos; si tienes fotos de tu negocio, mejor.',
       },
       {
-        question: '¿Atienden en mi ciudad?',
+        question: '¿Atienden en mi país?',
         answer:
-          'Sí. Trabajamos con negocios de todo Ecuador. Todo se coordina por WhatsApp, así que no importa en qué ciudad estés.',
+          'Sí. Trabajamos en español con negocios de cualquier país. Todo se coordina por WhatsApp y los precios son en dólares de Estados Unidos.',
       },
       {
         question: '¿Necesito saber de tecnología?',
@@ -220,7 +220,7 @@ export const es = {
     title: 'Cuéntanos qué necesita tu negocio.',
     lead: 'Te contestamos por WhatsApp. Preguntar es gratis y no te compromete a nada.',
     cta: 'Escribir por WhatsApp',
-    tagline: 'Esco · Webs, apps, sistemas e IA en todo Ecuador',
+    tagline: 'Esco · Webs, apps, sistemas e IA',
     socialLabel: 'Redes sociales',
   },
   notFound: {

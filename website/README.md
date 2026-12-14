@@ -41,8 +41,11 @@ and the security headers, HSTS included.
 
 ## SEO
 
-- The country in `siteConfig.market` drives the `lang` tag (`es-EC`),
-  `og:locale` and the `areaServed`, address and currency in the JSON-LD.
+- Esco sells to Spanish speakers in any country: the page is `lang="es"`, names
+  no country and declares no area served. `siteConfig.market` holds the country
+  the business operates from (structured-data address only) and the currency of
+  the prices, which the copy writes as `US$` because `$` means pesos in much of
+  Latin America.
 - `public/favicon.ico`, `apple-touch-icon.png` and `logo.png` are generated from
   `public/favicon.svg` with `pnpm icons`; commit them after changing the mark.
 - Cloudflare Web Analytics injects its beacon at the edge. The CSP in

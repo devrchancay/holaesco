@@ -8,13 +8,17 @@ export const siteConfig = {
   themeColor: '#4A1F45',
   /** International format, digits only, e.g. "593987654321". */
   whatsappNumber: '593963245642',
-  /** Where the business sells. Drives the page language tag and structured data. */
+  /**
+   * Esco sells to Spanish speakers in any country, so the site names no
+   * country and no area served. Prices are published in one currency.
+   */
   market: {
-    /** ISO 3166-1 alpha-2. */
-    countryCode: 'EC',
-    countryName: 'Ecuador',
-    /** ISO 4217. Ecuador uses the US dollar. */
+    /** ISO 3166-1 alpha-2 of the country the business operates from. */
+    baseCountryCode: 'EC',
+    /** ISO 4217 currency of every published price. */
     currency: 'USD',
+    /** Open Graph locale. `es_LA` is its code for Spanish outside Spain. */
+    openGraphLocale: 'es_LA',
   },
   /** Lowest price of the lead offer (a simple website), in `market.currency`. */
   startingPrice: 100,
