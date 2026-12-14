@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import postsPage from '../assets/images/kit-sample-posts.png';
+import repliesPage from '../assets/images/kit-sample-replies.png';
+import { getDictionary } from '../i18n';
+
+const t = getDictionary(Astro.currentLocale);
+const sample = t.kitSample;
+// Built by `pnpm sample` in kit/, from the fictional client.
+const SAMPLE_PDF_PATH = '/kit-ejemplo.pdf';
+const pageImages = { replies: repliesPage, posts: postsPage };
+---
+
+<section id="kit" class="container kit-sample" aria-labelledby="kit-titulo">
+  <div class="content">
+    <h2 id="kit-titulo" class="section-title">{sample.title}</h2>
+    <p class="text-soft">{sample.lead}</p>
+    <a class="text-link" href={SAMPLE_PDF_PATH}>{sample.cta}</a>
+  </div>
+  <div class="sheets">
+    {
+      sample.pages.map((page) => (
+        <Image
+          class="sheet"
+          src={pageImages[page.key as keyof typeof pageImages]}
+          alt={page.alt}
+          widths={[240, 360, 480, 720]}
+          sizes="(min-width: 1160px) 290px, (min-width: 860px) 25vw, 45vw"
+        />
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* Two pages of the example kit, laid on a lilac surface like sheets of paper. */
+  .kit-sample {
+    display: grid;
+    gap: 32px 64px;
+    padding-bottom: 96px;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .content > .text-soft {
+    max-width: 44ch;
+    font-size: 1.1875rem;
+  }
+
+  .sheets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+    border-radius: 24px;
+    background: var(--color-tint);
+  }
+
+  .sheet {
+    width: 100%;
+    border: 1px solid var(--color-tint-line);
+    border-radius: 12px;
+    background: var(--color-white);
+  }
+
+  @media (min-width: 860px) {
+    .kit-sample {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+    }
+
+    .sheets {
+      gap: 20px;
+      padding: 20px;
+    }
+  }
+</style>
