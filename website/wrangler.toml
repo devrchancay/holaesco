@@ -6,3 +6,7 @@ compatibility_date = "2026-12-01"
 [assets]
 directory = "./dist"
 not_found_handling = "404-page"
+
+# Branch builds run `wrangler preview`, which refuses to run without this block.
+# It is empty because a Preview needs nothing beyond the settings above.
+[previews]
