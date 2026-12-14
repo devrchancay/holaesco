@@ -5,6 +5,8 @@ colors:
   plum: "#4a1f45"
   plum-dark: "#321430"
   plum-line: "#6b3f66"
+  plum-raised: "#5c2c56"
+  plum-outline: "#b79ab4"
   mango: "#ffb347"
   mango-hover: "#ffa424"
   ink: "#22101f"
@@ -27,6 +29,12 @@ typography:
     fontSize: "clamp(30px, 3.6vw, 44px)"
     fontWeight: 700
     lineHeight: 1.08
+    letterSpacing: "-0.02em"
+  call-to-action:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(30px, 4vw, 48px)"
+    fontWeight: 700
+    lineHeight: 1.06
     letterSpacing: "-0.02em"
   title:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
@@ -155,6 +163,9 @@ action. Neutrals are all tinted towards plum, never pure grey.
   description text on plum.
 - **Línea lila** (`tint-line`) and **Línea ciruela** (`plum-line`): borders on
   tinted and plum surfaces.
+- **Ciruela elevada** (`plum-raised`) and **Contorno ciruela** (`plum-outline`):
+  fill and outline of small controls that sit on plum (the social links in the
+  footer). The outline clears 3:1 against plum.
 
 ### Named Rules
 
@@ -179,21 +190,31 @@ self-hosted through Astro's fonts API; only these three weights are loaded.
 - **Display** (700, `clamp(38px, 5vw, 64px)`, 1.04, -0.03em): the hero
   sentence only, in plum.
 - **Headline** (700, `clamp(30px, 3.6vw, 44px)`, 1.08, -0.02em): one per
-  section. The footer call to action goes up to 48px.
-- **Title** (700, 27px, 1.1): service card names, and the price in the offer
-  panel (30px).
-- **Subtitle** (Figtree 600, 19 to 20px): FAQ questions, step titles, item
-  names, prices on cards.
+  section.
+- **Call to action** (700, `clamp(30px, 4vw, 48px)`, 1.06): the footer
+  sentence only.
+- **Title** (700, 27px, 1.1): service card names, stage titles, and the price
+  in the offer panel (30px).
+- **Subtitle** (Figtree 600, 19 to 20px): FAQ questions, item names, prices on
+  cards, the label of large buttons.
 - **Lead** (400, 19 to 20px): the paragraph directly under a display or
   headline, in `text-soft`, capped near 44ch.
-- **Body** (400, 17px, 1.55): everything else.
-- **Label** (400, 15px): step numbers, reassurance note, footer tagline.
+- **Body** (400, 17px, 1.55): everything else, including feature lists and
+  the label of medium buttons.
+- **Label** (400, 15px): reassurance note, offer note, footer tagline.
+
+Sizes are listed here in pixels at the browser's default text size. The
+stylesheets write them in `rem` (pixels divided by 16), so the whole scale
+follows the text size a visitor sets in the browser.
 
 ### Named Rules
 
 **The Sentence Rule.** Headings are complete sentences in sentence case that
 end with a full stop or a question mark. No all-caps, no small label above a
 heading.
+
+**The Ramp Rule.** A font size is one of the steps above. A size that is not
+on the list is a new step: add it here first, or use the nearest one.
 
 **The Two Weights Rule.** Figtree is used at 400 and 600 only; Bricolage at 700
 only. Emphasis comes from size and colour, not from extra weights.
@@ -232,7 +253,7 @@ surfaces. Use a hairline or a background change.
 Rounded rectangles throughout, in a nested scale: containers 24px, the hero
 image 20px, images inside cards 16px, small thumbnails 12 to 14px, controls
 10px. An image inside a card is always inset by 12px, so the inner radius reads
-as concentric with the outer one. List markers are 6px dots. Borders are 1px
+as concentric with the outer one. List markers are 6px round dots. Borders are 1px
 (1.5px on outlined buttons).
 
 ## Components

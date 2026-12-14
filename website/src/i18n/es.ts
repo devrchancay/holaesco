@@ -9,15 +9,7 @@ export const es = {
   common: {
     skipToContent: 'Saltar al contenido',
     home: 'Esco, inicio',
-    navLabel: 'Secciones',
   },
-  // Header links to the sections of the home page.
-  nav: [
-    { label: 'Webs', anchor: 'webs' },
-    { label: 'Cómo trabajamos', anchor: 'proceso' },
-    { label: 'Apps, sistemas e IA', anchor: 'servicios' },
-    { label: 'Preguntas', anchor: 'preguntas' },
-  ],
   contact: {
     // Opening message prefilled in the WhatsApp chat when no specific one applies.
     defaultMessage: 'Hola, quiero información para mi negocio.',
