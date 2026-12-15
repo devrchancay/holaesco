@@ -17,7 +17,7 @@ Cuando dos precios se ven muy distintos, casi siempre es porque uno incluye cosa
 
 ## Tres formas de hacerla
 
-**La armas tú con un constructor de páginas.** Pagas una mensualidad y pones tu tiempo. Sirve si te gusta hacerlo y tienes ratos libres. Ten en cuenta que, en la mayoría, si dejas de pagar la mensualidad la página deja de verse.
+**La armas tú con un constructor de páginas.** Pagas una mensualidad y pones tu tiempo. Sirve si te gusta hacerlo y tienes ratos libres. Ten en cuenta que, en la mayoría, si dejas de pagar la mensualidad la página deja de verse. También puedes [hacerla tú con inteligencia artificial](/guias/hacer-tu-pagina-web-con-ia/).
 
 **Se la encargas a una persona o a un estudio pequeño.** Normalmente es un pago único por hacerla. Pregunta siempre si el precio incluye la dirección y el alojamiento, y a nombre de quién quedan.
 

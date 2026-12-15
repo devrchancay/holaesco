@@ -40,6 +40,12 @@ export default defineConfig({
     },
   ],
 
+  // Guides hold plain text to copy, not code: no highlighter, so no inline styles
+  // that the CSP would block.
+  markdown: {
+    syntaxHighlight: false,
+  },
+
   // Every image gets a srcset and sizes by default.
   image: {
     layout: 'constrained',

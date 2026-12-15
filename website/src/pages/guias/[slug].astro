@@ -179,6 +179,22 @@ const structuredData = [
     color: var(--color-plum);
   }
 
+  /* Text meant to be copied, such as a request for an assistant. */
+  .prose :global(pre) {
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--color-tint);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(pre code) {
+    font-family: inherit;
+  }
+
   .next {
     display: flex;
     flex-wrap: wrap;

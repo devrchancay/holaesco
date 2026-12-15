@@ -126,3 +126,16 @@ under `/guias/` that answer what an owner asks right before buying (price,
 Google Maps, and similar), instead of a general blog. Each guide ends in the
 WhatsApp button. They exist to be found in search now that the site no longer
 targets one country. Keep them few, concrete and true to the offer.
+
+## After publishing (stated by the owner on 2026-12-15)
+
+- Esco is a team of several developers. Most of its projects are confidential
+  and are not shown as references. This replaces the earlier "one person"
+  description above.
+- After a website is published, Esco monitors how it ranks in search and keeps
+  adjusting it. No position is promised.
+- Maintenance covers security updates and small changes: a phone number, a new
+  service, a text or an image.
+- Websites are prepared so search engines and AI assistants can understand
+  them, and that is tested. Appearing in answers is not promised.
+
