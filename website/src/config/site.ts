@@ -7,7 +7,7 @@ export const siteConfig = {
   /** Brand colour, used for the browser UI (theme-color). */
   themeColor: '#4A1F45',
   /** International format, digits only, e.g. "593987654321". */
-  whatsappNumber: '593963245642',
+  whatsappNumber: '593968671169',
   /**
    * Esco sells to Spanish speakers in any country, so the site names no
    * country and no area served. Prices are published in one currency.
