@@ -1,0 +1,47 @@
+---
+import GuideList from '../../components/GuideList.astro';
+import { getGuides, getGuidePath } from '../../guides';
+import { getDictionary } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const t = getDictionary(Astro.currentLocale);
+const guides = await getGuides();
+
+const structuredData = [
+  {
+    '@type': 'CollectionPage',
+    '@id': new URL(Astro.url.pathname, Astro.site).href,
+    name: t.guides.title,
+    description: t.guides.lead,
+    inLanguage: Astro.currentLocale,
+    hasPart: guides.map((guide) => ({
+      '@type': 'Article',
+      headline: guide.data.title,
+      url: new URL(getGuidePath(guide), Astro.site).href,
+    })),
+  },
+];
+---
+
+<BaseLayout title={t.guides.metaTitle} description={t.guides.lead} structuredData={structuredData}>
+  <section class="container guides-index">
+    <h1 class="section-title">{t.guides.title}</h1>
+    <p class="text-soft">{t.guides.lead}</p>
+    <GuideList />
+  </section>
+</BaseLayout>
+
+<style>
+  .guides-index {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 72px 104px;
+  }
+
+  .text-soft {
+    max-width: 52ch;
+    margin-bottom: 20px;
+    font-size: 1.1875rem;
+  }
+</style>

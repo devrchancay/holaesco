@@ -24,6 +24,14 @@ pages ship no JavaScript.
 - `src/components/`: one component per page section.
 - `src/pages/robots.txt.ts`: `robots.txt`, generated from the site URL.
 
+## Guides
+
+Guides for small-business owners live in `src/content/guides/` as Markdown and are
+published under `/guias/`. The file name is the URL slug, so it is written in Spanish.
+Front matter: `title`, `description` (meta description and list summary), `publishedAt`
+and an optional `updatedAt`. Adding a file adds the page, the entry in the lists (home
+and `/guias/`) and the sitemap entry. A guide must only promise what the site promises.
+
 ## Deploy (Cloudflare Workers static assets)
 
 The site is static: `wrangler.toml` tells Cloudflare to serve `dist/` as static

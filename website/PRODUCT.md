@@ -118,3 +118,11 @@ Undecided, do not invent:
    scale or track record that does not exist is not.
 5. The client owns it. Ownership of the domain and content is stated wherever
    trust is at stake.
+
+## Guides
+
+Decided by the owner on 2026-12-15: the site publishes a small set of guides
+under `/guias/` that answer what an owner asks right before buying (price,
+Google Maps, and similar), instead of a general blog. Each guide ends in the
+WhatsApp button. They exist to be found in search now that the site no longer
+targets one country. Keep them few, concrete and true to the offer.

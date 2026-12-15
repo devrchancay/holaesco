@@ -192,6 +192,19 @@ export const es = {
       ],
     },
   },
+  guides: {
+    metaTitle: 'Guías para tu negocio · Esco',
+    title: 'Guías para tu negocio.',
+    lead: 'Respuestas cortas y sin tecnicismos a lo que más se pregunta antes de tener una página web.',
+    // Shown before the date a guide was last updated.
+    updatedLabel: 'Actualizada el',
+    ctaTitle: '¿Quieres tu página web?',
+    ctaLead: 'Desde US$120, con tu dirección .com y el primer año en línea. Preguntar es gratis.',
+    cta: 'Escribir por WhatsApp',
+    whatsappMessage: 'Hola, leí una guía de Esco y quiero una página web para mi negocio.',
+    allGuides: 'Ver todas las guías',
+    footerLink: 'Guías',
+  },
   work: {
     title: 'Trabajos.',
     // Pending content: replace with the real pilot projects.

@@ -1,0 +1,26 @@
+---
+import { getDictionary } from '../i18n';
+import GuideList from './GuideList.astro';
+
+const t = getDictionary(Astro.currentLocale);
+---
+
+<section id="guias" class="container guides" aria-labelledby="guias-titulo">
+  <h2 id="guias-titulo" class="section-title">{t.guides.title}</h2>
+  <p class="text-soft">{t.guides.lead}</p>
+  <GuideList />
+</section>
+
+<style>
+  .guides {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 96px;
+  }
+
+  .text-soft {
+    max-width: 52ch;
+    margin-bottom: 20px;
+  }
+</style>

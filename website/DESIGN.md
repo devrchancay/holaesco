@@ -295,6 +295,13 @@ Firm and direct: flat, solid, no shadow.
   keeps its space while hidden so nothing shifts. They show the kit in use; the kit itself is never
   published or linked.
 
+- **Guide (reading page):** one column with a 68ch measure, body at 19px with
+  1.6 leading, plum headings from the ramp, plum round markers on lists and
+  plum numbers on steps. It ends with one `tint` panel (24px radius) holding a
+  plum WhatsApp button. No images, no sidebar.
+- **Guide list:** rows separated by hairlines; the title is the link, with a
+  one-line summary under it. Used on the home page and on `/guias/`.
+
 ### Links
 
 Plum, underlined (1px, offset 0.2em); on hover the underline thickens to 2px
