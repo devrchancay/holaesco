@@ -24,7 +24,7 @@ export const siteConfig = {
   startingPrice: 120,
   social: {
     instagram: '',
-    facebook: '',
+    facebook: 'https://www.facebook.com/holaesco/',
     tiktok: '',
     linkedin: '',
   },
