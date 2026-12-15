@@ -61,6 +61,18 @@ WhatsApp before quoting.
 
 The build refuses a file with missing fields and lists them.
 
+## The sample on the website
+
+The site shows two pages of the example kit and links to its PDF. After changing the
+templates or `clients/example.json`, refresh them (needs `pdftoppm`, from poppler):
+
+```sh
+pnpm sample
+```
+
+It rebuilds the example kit, copies the PDF to `website/public/kit-ejemplo.pdf` and
+renders the two pages into `website/src/assets/images/`.
+
 ## Changing the content
 
 - `template/sections/*.md`: one Markdown file per part, in reading order.

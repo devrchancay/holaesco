@@ -1,10 +1,10 @@
 /** Spanish dictionary. Keys are English, values are the product copy. */
 export const es = {
   meta: {
-    title: 'Esco · Páginas web para tu negocio, desde US$100',
+    title: 'Esco · Páginas web para tu negocio, desde US$120',
     description:
       'Páginas web, apps, sistemas a medida e IA para negocios pequeños, en español y desde cualquier país. Precio claro por escrito y empiezas por WhatsApp.',
-    ogImageAlt: 'Esco: la página web de tu negocio, desde US$100. Webs, apps, sistemas e IA.',
+    ogImageAlt: 'Esco: la página web de tu negocio, desde US$120. Webs, apps, sistemas e IA.',
   },
   common: {
     skipToContent: 'Saltar al contenido',
@@ -15,8 +15,8 @@ export const es = {
     defaultMessage: 'Hola, quiero información para mi negocio.',
   },
   hero: {
-    title: 'La página web de tu negocio, desde US$100.',
-    lead: 'Te damos el precio por escrito antes de empezar y lo coordinamos todo por WhatsApp, desde cualquier país. También hacemos apps, sistemas e IA.',
+    title: 'La página web de tu negocio, desde US$120.',
+    lead: 'Con la dirección de tu página y el primer año en línea incluidos. Te damos el precio por escrito antes de empezar y lo coordinamos todo por WhatsApp, desde cualquier país. También hacemos apps, sistemas e IA.',
     primaryCta: 'Empezar por WhatsApp',
     reassurance: 'Preguntar es gratis y no te compromete a nada.',
     secondaryCta: 'Ver qué incluye',
@@ -33,10 +33,11 @@ export const es = {
       'Te ayudamos a escribir los textos',
       'Con tus fotos, si las tienes: se ve mejor',
       'Botón de WhatsApp y mapa',
+      'Tu dirección (tunegocio.com) y el primer año en línea',
       'Un kit con textos listos para tu negocio',
     ],
-    note: 'El precio sube con más secciones o si hay que conectarla con otros sistemas. La dirección de tu página (tunegocio.com) se paga aparte y queda a tu nombre.',
-    price: 'Desde US$100',
+    note: 'La dirección de tu página (una .com) queda a tu nombre. Desde el segundo año solo pagas su renovación, unos US$15 al año. El precio sube con más secciones o si hay que conectarla con otros sistemas.',
+    price: 'Desde US$120',
     cta: 'Quiero mi web',
     whatsappMessage: 'Hola, quiero una página web para mi negocio.',
     imageAlt: 'Laptop con la página web de un negocio',
@@ -156,6 +157,15 @@ export const es = {
     ctaLead: 'El primer paso es contarnos qué necesitas.',
     cta: 'Escribir por WhatsApp',
   },
+  kitSample: {
+    title: 'Así es el kit que recibes.',
+    lead: 'Este es el de una panadería inventada. El tuyo llega con el nombre, los precios y el horario de tu negocio.',
+    cta: 'Ver el kit de ejemplo completo (PDF, 10 páginas)',
+    pages: [
+      { key: 'replies', alt: 'Página del kit con respuestas listas para WhatsApp: saludo, horario, ubicación y precios' },
+      { key: 'posts', alt: 'Página del kit con un mes de publicaciones, una por día' },
+    ],
+  },
   work: {
     title: 'Trabajos.',
     // Pending content: replace with the real pilot projects.
@@ -167,7 +177,7 @@ export const es = {
       {
         question: '¿Cuánto cuesta?',
         answer:
-          'Una página web sencilla, de hasta 3 secciones, empieza en US$100. El precio sube si necesitas más secciones o conectarla con otros sistemas. Las apps, los sistemas y la IA se cotizan según lo que necesites. En todos los casos recibes el precio por escrito antes de empezar.',
+          'Una página web sencilla, de hasta 3 secciones, empieza en US$120 e incluye la dirección de tu página (una .com) y mantenerla en línea el primer año. El precio sube si necesitas más secciones o conectarla con otros sistemas. Las apps, los sistemas y la IA se cotizan según lo que necesites. En todos los casos recibes el precio por escrito antes de empezar.',
       },
       {
         question: '¿Qué es el kit que viene con la página?',
@@ -209,7 +219,7 @@ export const es = {
       {
         question: '¿Qué no incluye el precio?',
         answer:
-          'La dirección de tu página (el ".com"), que se paga aparte, y los servicios de otras empresas que tu proyecto necesite. Todo va por escrito antes de empezar.',
+          'Los servicios de otras empresas que tu proyecto necesite y, desde el segundo año, la renovación de la dirección de tu página (unos US$15 al año). Todo va por escrito antes de empezar.',
       },
       {
         question: '¿La IA puede equivocarse?',
@@ -218,7 +228,8 @@ export const es = {
       },
       {
         question: '¿Hay pagos mensuales?',
-        answer: 'No. No tenemos plan mensual: pagas por el trabajo que pides.',
+        answer:
+          'No. No tenemos plan mensual: pagas por el trabajo que pides. Lo único que se renueva es la dirección de tu página, una vez al año desde el segundo año.',
       },
     ],
   },
