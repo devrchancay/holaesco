@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import breadImage from '../assets/images/kit-sample-bread.webp';
 import { getDictionary } from '../i18n';
 
 const t = getDictionary(Astro.currentLocale);
@@ -31,7 +33,13 @@ const conversations = [sample.replies, sample.assistant];
       <p class="text-soft">{sample.post.description}</p>
       <div class="post">
         <p class="author">{sample.post.author}</p>
-        <p class="photo">{sample.post.photoLabel}</p>
+        <Image
+          class="photo"
+          src={breadImage}
+          alt={sample.post.photoAlt}
+          widths={[320, 480, 640, 960]}
+          sizes="(min-width: 1160px) 320px, (min-width: 860px) 28vw, 85vw"
+        />
         <p class="caption">{sample.post.text}</p>
       </div>
     </article>
@@ -161,16 +169,10 @@ const conversations = [sample.replies, sample.assistant];
   }
 
   .photo {
-    display: grid;
-    place-items: center;
+    width: 100%;
     aspect-ratio: 16 / 10;
-    padding: 16px;
-    border: 1px dashed var(--color-tint-line);
+    object-fit: cover;
     border-radius: 12px;
-    background: var(--color-tint);
-    font-size: 0.9375rem;
-    color: var(--color-text-muted);
-    text-align: center;
   }
 
   .caption {

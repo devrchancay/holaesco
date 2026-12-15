@@ -288,7 +288,8 @@ Firm and direct: flat, solid, no shadow.
 - **Kit sample:** three simulated scenes (a chat, a post, an assistant) drawn
   in HTML on white cards (16px radius, 1px `tint-line` border) inset 12px in a
   `tint` surface with 24px radius. Bubbles are `tint` for the other person and
-  plum for the owner. They show the kit in use; the kit itself is never
+  plum for the owner. The post scene holds one generated product photo on the
+  same pale lilac background as the renders. They show the kit in use; the kit itself is never
   published or linked.
 
 ### Links
