@@ -289,7 +289,10 @@ Firm and direct: flat, solid, no shadow.
   in HTML on white cards (16px radius, 1px `tint-line` border) inset 12px in a
   `tint` surface with 24px radius. Bubbles are `tint` for the other person and
   plum for the owner. The post scene holds one generated product photo on the
-  same pale lilac background as the renders. They show the kit in use; the kit itself is never
+  same pale lilac background as the renders. The two chats are the only
+  motion on the site: a CSS-only loop (question, typing dots, answer, hold)
+  that pauses on hover and is off under `prefers-reduced-motion`. The answer
+  keeps its space while hidden so nothing shifts. They show the kit in use; the kit itself is never
   published or linked.
 
 ### Links
