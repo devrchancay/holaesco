@@ -8,8 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node build.mjs",
-    "sample": "node sample.mjs"
+    "build": "node build.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2",
