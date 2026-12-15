@@ -1,82 +1,180 @@
 ---
-import { Image } from 'astro:assets';
-import postsPage from '../assets/images/kit-sample-posts.png';
-import repliesPage from '../assets/images/kit-sample-replies.png';
 import { getDictionary } from '../i18n';
 
 const t = getDictionary(Astro.currentLocale);
 const sample = t.kitSample;
-// Built by `pnpm sample` in kit/, from the fictional client.
-const SAMPLE_PDF_PATH = '/kit-ejemplo.pdf';
-const pageImages = { replies: repliesPage, posts: postsPage };
+const conversations = [sample.replies, sample.assistant];
 ---
 
 <section id="kit" class="container kit-sample" aria-labelledby="kit-titulo">
-  <div class="content">
+  <div class="intro">
     <h2 id="kit-titulo" class="section-title">{sample.title}</h2>
     <p class="text-soft">{sample.lead}</p>
-    <a class="text-link" href={SAMPLE_PDF_PATH}>{sample.cta}</a>
   </div>
-  <div class="sheets">
-    {
-      sample.pages.map((page) => (
-        <Image
-          class="sheet"
-          src={pageImages[page.key as keyof typeof pageImages]}
-          alt={page.alt}
-          widths={[240, 360, 480, 720]}
-          sizes="(min-width: 1160px) 290px, (min-width: 860px) 25vw, 45vw"
-        />
-      ))
-    }
+  <div class="scenes">
+    <article class="scene">
+      <h3>{conversations[0].title}</h3>
+      <p class="text-soft">{conversations[0].description}</p>
+      <ol class="chat">
+        {
+          conversations[0].messages.map((message) => (
+            <li class:list={['message', message.from]}>
+              <span class="speaker">{message.speaker}</span>
+              <p class="bubble">{message.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </article>
+    <article class="scene">
+      <h3>{sample.post.title}</h3>
+      <p class="text-soft">{sample.post.description}</p>
+      <div class="post">
+        <p class="author">{sample.post.author}</p>
+        <p class="photo">{sample.post.photoLabel}</p>
+        <p class="caption">{sample.post.text}</p>
+      </div>
+    </article>
+    <article class="scene">
+      <h3>{conversations[1].title}</h3>
+      <p class="text-soft">{conversations[1].description}</p>
+      <ol class="chat">
+        {
+          conversations[1].messages.map((message) => (
+            <li class:list={['message', message.from]}>
+              <span class="speaker">{message.speaker}</span>
+              <p class="bubble">{message.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </article>
   </div>
 </section>
 
 <style>
-  /* Two pages of the example kit, laid on a lilac surface like sheets of paper. */
+  /* The kit shown in use: three simulated scenes instead of the document itself. */
   .kit-sample {
-    display: grid;
-    gap: 32px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
     padding-bottom: 96px;
   }
 
-  .content {
+  .intro {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px 64px;
   }
 
-  .content > .text-soft {
+  .intro .text-soft {
     max-width: 44ch;
-    font-size: 1.1875rem;
   }
 
-  .sheets {
+  .scenes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     padding: 12px;
     border-radius: 24px;
     background: var(--color-tint);
   }
 
-  .sheet {
-    width: 100%;
+  @media (min-width: 860px) {
+    .scenes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .scene {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 20px 20px;
     border: 1px solid var(--color-tint-line);
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--color-white);
   }
 
-  @media (min-width: 860px) {
-    .kit-sample {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      align-items: center;
-    }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-plum);
+  }
 
-    .sheets {
-      gap: 20px;
-      padding: 20px;
-    }
+  .scene > .text-soft {
+    font-size: 0.9375rem;
+  }
+
+  .chat,
+  .post {
+    padding-top: 20px;
+  }
+
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    max-width: 92%;
+  }
+
+  .message.self {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+
+  .speaker,
+  .author {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .bubble {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--color-tint);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .message.self .bubble {
+    background: var(--color-plum);
+    color: var(--color-white);
+  }
+
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: 16px;
+    border: 1px dashed var(--color-tint-line);
+    border-radius: 12px;
+    background: var(--color-tint);
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .caption {
+    font-size: 0.9375rem;
+    line-height: 1.45;
   }
 </style>

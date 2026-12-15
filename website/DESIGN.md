@@ -285,10 +285,11 @@ Firm and direct: flat, solid, no shadow.
   a mango button; image and text sit side by side from 800px. One per page.
 - **Examples:** one large image beside a plain definition list. Do not repeat
   one tile per example.
-- **Kit sample:** two pages of the example kit as white sheets (1px
-  `tint-line` border, 12px radius) on a `tint` surface with 24px radius, beside
-  a heading and a link to the full PDF. The only imagery that is not a product
-  render. The pages come from `pnpm sample` in `kit/`.
+- **Kit sample:** three simulated scenes (a chat, a post, an assistant) drawn
+  in HTML on white cards (16px radius, 1px `tint-line` border) inset 12px in a
+  `tint` surface with 24px radius. Bubbles are `tint` for the other person and
+  plum for the owner. They show the kit in use; the kit itself is never
+  published or linked.
 
 ### Links
 

@@ -158,13 +158,39 @@ export const es = {
     cta: 'Escribir por WhatsApp',
   },
   kitSample: {
-    title: 'Así es el kit que recibes.',
-    lead: 'Este es el de una panadería inventada. El tuyo llega con el nombre, los precios y el horario de tu negocio.',
-    cta: 'Ver el kit de ejemplo completo (PDF, 10 páginas)',
-    pages: [
-      { key: 'replies', alt: 'Página del kit con respuestas listas para WhatsApp: saludo, horario, ubicación y precios' },
-      { key: 'posts', alt: 'Página del kit con un mes de publicaciones, una por día' },
-    ],
+    title: 'Así se usa el kit que recibes.',
+    lead: 'Tres ejemplos con una panadería inventada. El tuyo llega con el nombre, los precios y el horario de tu negocio.',
+    replies: {
+      title: 'Contestas en segundos',
+      description: 'Copias la respuesta ya escrita y la pegas en WhatsApp.',
+      messages: [
+        { from: 'other', speaker: 'Cliente', text: 'Hola, ¿a qué hora atienden?' },
+        {
+          from: 'self',
+          speaker: 'Tú, con el kit',
+          text: 'Atendemos de lunes a sábado, de 6:30 a 19:00. Si nos escribes fuera de ese horario, te contestamos apenas abramos.',
+        },
+      ],
+    },
+    post: {
+      title: 'Publicas sin pensar qué escribir',
+      description: 'Un mes de publicaciones: el kit te dice qué foto tomar y trae el texto.',
+      author: 'Panadería La Espiga',
+      photoLabel: 'Tu foto del pan de masa madre',
+      text: 'Pan de masa madre: hogaza de 600 g, corteza crujiente. US$3,50.',
+    },
+    assistant: {
+      title: 'Le pides textos a un asistente',
+      description: 'ChatGPT o Claude ya conocen tu negocio. Tú revisas y envías.',
+      messages: [
+        { from: 'self', speaker: 'Tú', text: 'Un cliente pregunta si entregamos el domingo. ¿Qué le contesto?' },
+        {
+          from: 'other',
+          speaker: 'Asistente',
+          text: 'Puedes decirle: «Gracias por escribir. Atendemos de lunes a sábado, de 6:30 a 19:00, así que el domingo no hacemos entregas. ¿Te lo dejamos listo el sábado?»',
+        },
+      ],
+    },
   },
   work: {
     title: 'Trabajos.',
