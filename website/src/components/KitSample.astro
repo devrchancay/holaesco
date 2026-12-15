@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import breadImage from '../assets/images/kit-sample-bread.webp';
 import { getDictionary } from '../i18n';
 
 const t = getDictionary(Astro.currentLocale);
@@ -17,10 +19,19 @@ const conversations = [sample.replies, sample.assistant];
       <p class="text-soft">{conversations[0].description}</p>
       <ol class="chat">
         {
-          conversations[0].messages.map((message) => (
-            <li class:list={['message', message.from]}>
+          conversations[0].messages.map((message, index) => (
+            <li class:list={['message', message.from, index === 0 ? 'asks' : 'answers']}>
               <span class="speaker">{message.speaker}</span>
-              <p class="bubble">{message.text}</p>
+              <div class="slot">
+                {index > 0 && (
+                  <span class="typing" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                )}
+                <p class="bubble">{message.text}</p>
+              </div>
             </li>
           ))
         }
@@ -31,19 +42,34 @@ const conversations = [sample.replies, sample.assistant];
       <p class="text-soft">{sample.post.description}</p>
       <div class="post">
         <p class="author">{sample.post.author}</p>
-        <p class="photo">{sample.post.photoLabel}</p>
+        <Image
+          class="photo"
+          src={breadImage}
+          alt={sample.post.photoAlt}
+          widths={[320, 480, 640, 960]}
+          sizes="(min-width: 1160px) 320px, (min-width: 860px) 28vw, 85vw"
+        />
         <p class="caption">{sample.post.text}</p>
       </div>
     </article>
     <article class="scene">
       <h3>{conversations[1].title}</h3>
       <p class="text-soft">{conversations[1].description}</p>
-      <ol class="chat">
+      <ol class="chat later">
         {
-          conversations[1].messages.map((message) => (
-            <li class:list={['message', message.from]}>
+          conversations[1].messages.map((message, index) => (
+            <li class:list={['message', message.from, index === 0 ? 'asks' : 'answers']}>
               <span class="speaker">{message.speaker}</span>
-              <p class="bubble">{message.text}</p>
+              <div class="slot">
+                {index > 0 && (
+                  <span class="typing" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                )}
+                <p class="bubble">{message.text}</p>
+              </div>
             </li>
           ))
         }
@@ -154,6 +180,175 @@ const conversations = [sample.replies, sample.assistant];
     color: var(--color-white);
   }
 
+  .slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: inherit;
+  }
+
+  /* Shown only while the chat plays; without motion the reply is simply there. */
+  .typing {
+    display: none;
+  }
+
+  /*
+   * Each chat plays as a loop: the question arrives, the other side types, the
+   * answer replaces the dots, and it holds long enough to read. The reply keeps
+   * its space the whole time, so nothing below it moves. Hovering pauses it.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .asks,
+    .answers .speaker,
+    .answers .bubble,
+    .typing {
+      animation-duration: 12s;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      animation-iteration-count: infinite;
+      animation-delay: var(--chat-delay, 0s);
+      animation-fill-mode: both;
+    }
+
+    .asks {
+      animation-name: chat-ask;
+    }
+
+    .answers .speaker {
+      animation-name: chat-speaker;
+    }
+
+    .answers .bubble {
+      animation-name: chat-answer;
+    }
+
+    .typing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      gap: 5px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--color-tint);
+      color: var(--color-plum);
+      animation-name: chat-typing;
+    }
+
+    .message.self .typing {
+      right: 0;
+      left: auto;
+      background: var(--color-plum);
+      color: var(--color-white);
+    }
+
+      /* The second chat starts later so the two do not move in step. */
+    .chat.later {
+      --chat-delay: 3s;
+    }
+
+  .typing i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: chat-dot 1.2s ease-in-out infinite;
+    }
+
+    .typing i:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .typing i:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .scene:hover *,
+    .scene:focus-within * {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes chat-ask {
+    0%,
+    4% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    9%,
+    95% {
+      opacity: 1;
+      transform: none;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes chat-speaker {
+    0%,
+    16% {
+      opacity: 0;
+    }
+
+    20%,
+    95% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes chat-typing {
+    0%,
+    16% {
+      opacity: 0;
+    }
+
+    20%,
+    37% {
+      opacity: 1;
+    }
+
+    39%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes chat-answer {
+    0%,
+    39% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    44%,
+    95% {
+      opacity: 1;
+      transform: none;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes chat-dot {
+    0%,
+    60%,
+    100% {
+      opacity: 0.35;
+    }
+
+    30% {
+      opacity: 1;
+    }
+  }
+
   .post {
     display: flex;
     flex-direction: column;
@@ -161,16 +356,10 @@ const conversations = [sample.replies, sample.assistant];
   }
 
   .photo {
-    display: grid;
-    place-items: center;
+    width: 100%;
     aspect-ratio: 16 / 10;
-    padding: 16px;
-    border: 1px dashed var(--color-tint-line);
+    object-fit: cover;
     border-radius: 12px;
-    background: var(--color-tint);
-    font-size: 0.9375rem;
-    color: var(--color-text-muted);
-    text-align: center;
   }
 
   .caption {

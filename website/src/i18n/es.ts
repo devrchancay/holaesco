@@ -176,7 +176,7 @@ export const es = {
       title: 'Publicas sin pensar qué escribir',
       description: 'Un mes de publicaciones: el kit te dice qué foto tomar y trae el texto.',
       author: 'Panadería La Espiga',
-      photoLabel: 'Tu foto del pan de masa madre',
+      photoAlt: 'Pan de masa madre sobre una tabla de madera',
       text: 'Pan de masa madre: hogaza de 600 g, corteza crujiente. US$3,50.',
     },
     assistant: {
