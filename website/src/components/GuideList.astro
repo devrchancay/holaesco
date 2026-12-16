@@ -1,10 +1,16 @@
 ---
 import { getGuides, getGuidePath } from '../guides';
 
+interface Props {
+  /** Background the list sits on; it picks a hairline that shows against it. */
+  surface?: 'white' | 'tint';
+}
+
+const { surface = 'white' } = Astro.props;
 const guides = await getGuides();
 ---
 
-<ul class="guide-list">
+<ul class:list={['guide-list', { 'on-tint': surface === 'tint' }]}>
   {
     guides.map((guide) => (
       <li>
@@ -19,12 +25,20 @@ const guides = await getGuides();
 
 <style>
   /* Guides as rows separated by hairlines; the whole row is the link. */
+  .guide-list {
+    --row-line: var(--color-line);
+  }
+
+  .guide-list.on-tint {
+    --row-line: var(--color-tint-line);
+  }
+
   .guide-list li {
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--row-line);
   }
 
   .guide-list li:last-child {
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--row-line);
   }
 
   a {

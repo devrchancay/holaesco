@@ -307,6 +307,10 @@ Firm and direct: flat, solid, no shadow.
   JavaScript only the text block shows, with its blanks in brackets.
 - **Guide list:** rows separated by hairlines; the title is the link, with a
   one-line summary under it. Used on the home page and on `/guias/`.
+- **Guides invitation** (home, `GuidesTeaser.astro`): one `tint` panel (24px
+  radius) with a question as the heading, a short lead and a plum button to
+  `/guias/` on one side, and the guide list on the other, with `tint-line`
+  hairlines. One column on phones.
 
 ### Links
 

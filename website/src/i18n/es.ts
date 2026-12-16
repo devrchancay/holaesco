@@ -203,6 +203,11 @@ export const es = {
     cta: 'Escribir por WhatsApp',
     whatsappMessage: 'Hola, leí una guía de Esco y quiero una página web para mi negocio.',
     allGuides: 'Ver todas las guías',
+    // Home page block that invites do-it-yourself readers to the guides.
+    teaserTitle: '¿Te gusta hacer las cosas por tu cuenta?',
+    teaserLead:
+      'Revisa nuestras guías: paso a paso y gratis, para que hagas tu página, aparezcas en Google y sepas cuánto cuesta cada cosa.',
+    teaserCta: 'Ver las guías',
     footerLink: 'Guías',
   },
   // Form inside the guide on building a page with AI: the reader fills it in and
