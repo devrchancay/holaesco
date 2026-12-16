@@ -180,6 +180,12 @@ const structuredData = [
     color: var(--color-plum);
   }
 
+  /* Screenshots: outlined, so a white or a dark capture both sit on the page. */
+  .prose :global(img) {
+    border: 1px solid var(--color-tint-line);
+    border-radius: 12px;
+  }
+
   /* Text meant to be copied, such as a request for an assistant. */
   .prose :global(pre) {
     padding: 20px;
