@@ -5,6 +5,7 @@ import { siteConfig } from '../../config/site';
 import { GUIDES_PATH, getGuides, getGuidePath, type Guide } from '../../guides';
 import { DEFAULT_LOCALE, getDictionary } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/prompt-builder.css';
 
 export async function getStaticPaths() {
   const guides = await getGuides();
@@ -123,7 +124,7 @@ const structuredData = [
     line-height: 1.6;
   }
 
-  .prose :global(* + *) {
+  .prose > :global(* + *) {
     margin-top: 1em;
   }
 

@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
  * the URL slug, so it is written in the readers' language.
  */
 const guides = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/guides' }),
+  loader: glob({ pattern: '*.{md,mdx}', base: './src/content/guides' }),
   schema: z.object({
     title: z.string(),
     /** Meta description and the line shown under the title in lists. */

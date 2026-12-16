@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 // Production origin. Drives canonical URLs, Open Graph, robots.txt and the sitemap.
@@ -9,7 +10,8 @@ const SITE_URL = 'https://holaesco.com';
 export default defineConfig({
   site: SITE_URL,
   // The site is rebuilt only when it changes, so the build date is the last change.
-  integrations: [sitemap({ lastmod: new Date() })],
+  // MDX lets a guide place a component, such as a form, in the middle of its text.
+  integrations: [mdx(), sitemap({ lastmod: new Date() })],
 
   // Spanish only for now. Add a locale here and a dictionary in src/i18n to grow.
   i18n: {
@@ -51,9 +53,10 @@ export default defineConfig({
     layout: 'constrained',
   },
 
-  // The page ships no JavaScript of its own. The only script allowed is the
-  // Cloudflare Web Analytics beacon, which Cloudflare injects at the edge and
-  // which reports to cloudflareinsights.com.
+  // Pages ship no JavaScript, with one exception: the request builder inside a
+  // guide, whose script Astro hashes into the policy. The only third-party script
+  // allowed is the Cloudflare Web Analytics beacon, which Cloudflare injects at
+  // the edge and which reports to cloudflareinsights.com.
   security: {
     csp: {
       scriptDirective: {

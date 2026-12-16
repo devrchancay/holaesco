@@ -1,0 +1,177 @@
+---
+import { getDictionary } from '../i18n';
+
+/**
+ * A form that turns the reader's business details into a request to paste into
+ * an AI assistant. Without JavaScript only the request with its blanks is
+ * shown, ready to copy and complete by hand. Nothing typed here leaves the page.
+ *
+ * Its styles live in src/styles/prompt-builder.css, loaded by the guide page: the
+ * styles of a component rendered from MDX content are left out of the page's
+ * Content Security Policy hashes, so the browser would refuse them.
+ */
+const t = getDictionary(Astro.currentLocale).promptBuilder;
+
+type FieldName = keyof typeof t.fields;
+
+interface FieldSetup {
+  name: FieldName;
+  control: 'input' | 'textarea';
+  type?: 'text' | 'tel';
+  autocomplete?: 'organization' | 'street-address' | 'tel';
+}
+
+const fieldSetups: FieldSetup[] = [
+  { name: 'name', control: 'input', autocomplete: 'organization' },
+  { name: 'activity', control: 'input' },
+  { name: 'offer', control: 'textarea' },
+  { name: 'address', control: 'input', autocomplete: 'street-address' },
+  { name: 'hours', control: 'input' },
+  { name: 'whatsapp', control: 'input', type: 'tel', autocomplete: 'tel' },
+];
+
+const fields = fieldSetups.map((setup) => {
+  const copy: { label: string; placeholder: string; hint?: string } = t.fields[setup.name];
+  return { ...setup, ...copy, id: `prompt-${setup.name}` };
+});
+
+const placeholders: Record<string, string> = { tone: t.tone.placeholder };
+for (const field of fields) {
+  placeholders[field.name] = field.placeholder;
+}
+
+/** The request as it reads before anything is filled in. */
+const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => placeholders[name] ?? token);
+---
+
+<div
+  class="prompt-builder"
+  data-prompt-builder
+  data-template={t.template}
+  data-placeholders={JSON.stringify(placeholders)}
+  data-copied={t.copied}
+  data-copy-failed={t.copyFailed}
+>
+  <form hidden novalidate aria-label={t.title} data-form>
+    {
+      fields.map((field) => (
+        <div class="field">
+          <label for={field.id}>{field.label}</label>
+          {field.control === 'textarea' ? (
+            <textarea id={field.id} name={field.name} rows="4" aria-describedby={field.hint && `${field.id}-hint`} />
+          ) : (
+            <input
+              id={field.id}
+              name={field.name}
+              type={field.type ?? 'text'}
+              autocomplete={field.autocomplete ?? 'off'}
+              aria-describedby={field.hint && `${field.id}-hint`}
+            />
+          )}
+          {field.hint && (
+            <p class="hint" id={`${field.id}-hint`}>
+              {field.hint}
+            </p>
+          )}
+        </div>
+      ))
+    }
+    <fieldset class="tone">
+      <legend>{t.tone.label}</legend>
+      <div class="options">
+        {
+          t.tone.options.map((option) => (
+            <label class="option">
+              <input type="radio" name="tone" value={option.value} />
+              {option.label}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="result">
+    <p class="output-label" id="prompt-output-label" hidden data-enhanced>{t.outputLabel}</p>
+    <pre aria-labelledby="prompt-output-label" data-output>{emptyRequest}</pre>
+    <div class="actions" hidden data-enhanced>
+      <button class="btn btn--md btn--plum" type="button" data-copy>{t.copy}</button>
+      <p class="status" role="status" data-status></p>
+    </div>
+    <p class="hint" hidden data-enhanced>{t.privacy}</p>
+  </div>
+</div>
+
+<script>
+  const TOKEN = /\{(\w+)\}/g;
+  const TRAILING_PERIODS = /[.\s]+$/;
+
+  /** Reads what the reader typed for one field, without the final period the template adds. */
+  function readValue(form: HTMLFormElement, name: string): string {
+    const raw = new FormData(form).get(name);
+    if (typeof raw !== 'string') {
+      return '';
+    }
+    const value = raw.trim().replace(TRAILING_PERIODS, '');
+    // A list of several lines reads better starting on its own line.
+    if (value.includes('\n')) {
+      return `\n${value}`;
+    }
+    return value;
+  }
+
+  function selectText(element: HTMLElement): void {
+    const selection = window.getSelection();
+    if (!selection) {
+      return;
+    }
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  function setUpPromptBuilder(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-form]');
+    const output = root.querySelector<HTMLElement>('[data-output]');
+    const copyButton = root.querySelector<HTMLButtonElement>('[data-copy]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    const template = root.dataset.template;
+    if (!form || !output || !copyButton || !status || !template) {
+      return;
+    }
+    const placeholders: Record<string, string> = JSON.parse(root.dataset.placeholders ?? '{}');
+
+    const render = (): void => {
+      output.textContent = template.replace(TOKEN, (token, name: string) => {
+        return readValue(form, name) || placeholders[name] || token;
+      });
+      status.textContent = '';
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+    });
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(output.textContent ?? '');
+        status.textContent = root.dataset.copied ?? '';
+      } catch {
+        selectText(output);
+        status.textContent = root.dataset.copyFailed ?? '';
+      }
+    });
+
+    form.hidden = false;
+    for (const element of root.querySelectorAll<HTMLElement>('[data-enhanced]')) {
+      element.hidden = false;
+    }
+    render();
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-prompt-builder]')) {
+    setUpPromptBuilder(root);
+  }
+</script>

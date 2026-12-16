@@ -4,6 +4,8 @@ description: Sí se puede. Con qué herramientas, cómo hacerlo paso a paso, dó
 publishedAt: 2026-12-15
 ---
 
+import PromptBuilder from '../../components/PromptBuilder.astro';
+
 Sí. Hoy una persona que no sabe programar puede tener una página sencilla en una tarde, explicándole a una inteligencia artificial lo que quiere. Nosotros también trabajamos con estas herramientas, así que esta guía no va a decirte que no sirven. Te cuenta cómo hacerlo bien y qué queda por tu cuenta.
 
 ## Con qué se hace
@@ -19,28 +21,16 @@ Los planes y los precios de estas herramientas cambian seguido. Revisa la págin
 ## Cómo hacerlo, paso a paso
 
 1. **Junta lo que la página tiene que decir.** El nombre del negocio, qué vendes y a qué precio, la dirección, el horario, tu WhatsApp y entre tres y cinco fotos reales.
-2. **Pídela con detalle.** Mientras más concreto el pedido, menos inventa. Abajo tienes uno para copiar.
+2. **Pídela con detalle.** Mientras más concreto el pedido, menos inventa. Abajo lo armas con tus datos.
 3. **Lee todo lo que escribió.** La IA rellena los huecos con datos inventados: precios, horarios y hasta opiniones de clientes que no existen. Bórralos.
 4. **Ábrela en tu celular.** Ahí es donde la va a ver casi todo el mundo.
 5. **Compra la dirección a tu nombre**, con tu propio correo. Que no quede a nombre de un conocido ni de la herramienta.
 6. **Conecta la dirección y publica.** Hay que copiar unos datos del lugar donde publicaste al lugar donde compraste la dirección. Cada herramienta lo explica en su ayuda.
 7. **Avísale a Google.** Crea tu perfil para [aparecer en Google Maps](/guias/aparecer-en-google-maps/) y registra la página en Google Search Console, que es gratis.
 
-Un pedido para copiar y completar:
+Llena tus datos y el pedido se arma solo. Luego cópialo y pégalo en la herramienta que elegiste:
 
-```
-Haz una página web de una sola página para mi negocio, pensada para verse en el celular.
-
-Negocio: [nombre] y [a qué se dedica].
-Qué vendo y a qué precio: [lista].
-Dirección: [dirección]. Horario: [horario].
-WhatsApp: [número]. Pon un botón grande que abra el chat.
-
-Secciones: qué vendemos, dónde estamos (con mapa) y cómo pedir.
-Tono: [cercano o formal].
-
-No inventes precios, opiniones ni datos que no te di. Si te falta algo, pregúntame.
-```
+<PromptBuilder />
 
 ## Dónde se atasca la gente
 

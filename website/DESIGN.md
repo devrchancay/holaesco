@@ -123,7 +123,8 @@ visitor on a phone, with little technical vocabulary, should understand what is
 tappable at first sight.
 
 The site ships as HTML and CSS only. Nothing in the visual system may depend on
-JavaScript.
+JavaScript. The one script on the site is a tool, not decoration: the request
+builder inside a guide (see Request builder).
 
 **Key Characteristics:**
 
@@ -299,6 +300,11 @@ Firm and direct: flat, solid, no shadow.
   1.6 leading, plum headings from the ramp, plum round markers on lists and
   plum numbers on steps. It ends with one `tint` panel (24px radius) holding a
   plum WhatsApp button. No images, no sidebar.
+- **Request builder** (`PromptBuilder.astro`): a form inside a guide. One outlined
+  panel (hairline `tint-line`, 20px radius) holding labelled fields with a 1.5px
+  `plum-line` outline and 10px radius, a pair of outlined radio options, then the
+  generated text on a `tint` block and a plum button to copy it. Without
+  JavaScript only the text block shows, with its blanks in brackets.
 - **Guide list:** rows separated by hairlines; the title is the link, with a
   one-line summary under it. Used on the home page and on `/guias/`.
 

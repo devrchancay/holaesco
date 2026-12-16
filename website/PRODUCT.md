@@ -48,7 +48,10 @@ Confirmed by the owner (2026-12-08) as true today:
 - Services and the claims attached to each one live in `src/i18n/es.ts`.
 - The site is Spanish only for now. i18n is set up so other locales can be
   added.
-- The site ships HTML and CSS only, no JavaScript, for speed on phones.
+- The site ships HTML and CSS only, no JavaScript, for speed on phones. One
+  exception, asked for by the owner on 2026-12-15: a form inside a guide that
+  builds a request for an AI assistant from the reader's details. It runs in the
+  browser and sends nothing anywhere.
 - AI assistants answer only with business data the client approves, hand over
   to a person when they do not know, and have a monthly spending cap.
 - The website price includes a .com domain and hosting for the first year

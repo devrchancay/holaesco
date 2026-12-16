@@ -205,6 +205,51 @@ export const es = {
     allGuides: 'Ver todas las guías',
     footerLink: 'Guías',
   },
+  // Form inside the guide on building a page with AI: the reader fills it in and
+  // gets a request to paste into an assistant. Tokens in `template` are field names.
+  promptBuilder: {
+    // Accessible name of the form.
+    title: 'Datos de tu negocio',
+    fields: {
+      name: { label: 'Nombre del negocio', placeholder: '[nombre]' },
+      activity: { label: 'A qué se dedica', placeholder: '[a qué se dedica]', hint: 'Por ejemplo: panadería de masa madre.' },
+      offer: {
+        label: 'Qué vendes y a qué precio',
+        placeholder: '[lista]',
+        hint: 'Un producto o servicio por línea.',
+      },
+      address: { label: 'Dirección', placeholder: '[dirección]' },
+      hours: { label: 'Horario', placeholder: '[horario]', hint: 'Por ejemplo: lunes a sábado, de 8 a 18.' },
+      whatsapp: { label: 'WhatsApp', placeholder: '[número]' },
+    },
+    tone: {
+      label: 'Tono',
+      placeholder: '[cercano o formal]',
+      options: [
+        { value: 'cercano', label: 'Cercano' },
+        { value: 'formal', label: 'Formal' },
+      ],
+    },
+    template: [
+      'Haz una página web de una sola página para mi negocio, pensada para verse en el celular.',
+      '',
+      'Negocio: {name}.',
+      'A qué se dedica: {activity}.',
+      'Qué vendo y a qué precio: {offer}',
+      'Dirección: {address}. Horario: {hours}.',
+      'WhatsApp: {whatsapp}. Pon un botón grande que abra el chat.',
+      '',
+      'Secciones: qué vendemos, dónde estamos (con mapa) y cómo pedir.',
+      'Tono: {tone}.',
+      '',
+      'No inventes precios, opiniones ni datos que no te di. Si te falta algo, pregúntame.',
+    ].join('\n'),
+    outputLabel: 'Tu pedido',
+    copy: 'Copiar el pedido',
+    copied: 'Copiado. Pégalo en la herramienta que elegiste.',
+    copyFailed: 'No se pudo copiar. Mantén presionado el texto y cópialo a mano.',
+    privacy: 'Lo que escribes no sale de esta página. No lo guardamos ni lo enviamos a ningún lado.',
+  },
   work: {
     title: 'Trabajos.',
     // Pending content: replace with the real pilot projects.
