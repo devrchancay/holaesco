@@ -28,16 +28,23 @@ const fieldSetups: FieldSetup[] = [
   { name: 'address', control: 'input', autocomplete: 'street-address' },
   { name: 'hours', control: 'input' },
   { name: 'whatsapp', control: 'input', type: 'tel', autocomplete: 'tel' },
+  { name: 'colors', control: 'input' },
+  { name: 'reference', control: 'input' },
 ];
 
 const fields = fieldSetups.map((setup) => {
-  const copy: { label: string; placeholder: string; hint?: string } = t.fields[setup.name];
+  const copy: { label: string; placeholder: string; hint?: string; fallback?: string } = t.fields[setup.name];
   return { ...setup, ...copy, id: `prompt-${setup.name}` };
 });
 
 const placeholders: Record<string, string> = { tone: t.tone.placeholder };
+/** What the request says for an optional field the reader left empty. */
+const fallbacks: Record<string, string> = {};
 for (const field of fields) {
   placeholders[field.name] = field.placeholder;
+  if (field.fallback) {
+    fallbacks[field.name] = field.fallback;
+  }
 }
 
 /** The request as it reads before anything is filled in. */
@@ -49,6 +56,7 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
   data-prompt-builder
   data-template={t.template}
   data-placeholders={JSON.stringify(placeholders)}
+  data-fallbacks={JSON.stringify(fallbacks)}
   data-copied={t.copied}
   data-copy-failed={t.copyFailed}
 >
@@ -141,10 +149,11 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
       return;
     }
     const placeholders: Record<string, string> = JSON.parse(root.dataset.placeholders ?? '{}');
+    const fallbacks: Record<string, string> = JSON.parse(root.dataset.fallbacks ?? '{}');
 
     const render = (): void => {
       output.textContent = template.replace(TOKEN, (token, name: string) => {
-        return readValue(form, name) || placeholders[name] || token;
+        return readValue(form, name) || fallbacks[name] || placeholders[name] || token;
       });
       status.textContent = '';
     };
@@ -164,6 +173,8 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
       }
     });
 
+    // The request scrolls inside its block, so it must be reachable by keyboard.
+    output.tabIndex = 0;
     form.hidden = false;
     for (const element of root.querySelectorAll<HTMLElement>('[data-enhanced]')) {
       element.hidden = false;

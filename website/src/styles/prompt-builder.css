@@ -112,6 +112,13 @@
   margin: 0;
 }
 
+/* The request is long: with the copy button present it scrolls inside its block. */
+.prompt-builder:has(form:not([hidden])) pre {
+  max-height: 26rem;
+  overflow-y: auto;
+  scrollbar-color: var(--color-plum-line) transparent;
+}
+
 .prompt-builder .result {
   display: flex;
   flex-direction: column;
