@@ -28,6 +28,12 @@ function readGuideDates() {
 
 const guideDates = readGuideDates();
 
+// The guides index changes whenever a guide does: it reports the newest date.
+const newestGuideDate = [...guideDates.values()].sort().at(-1);
+if (newestGuideDate) {
+  guideDates.set('/guias/', newestGuideDate);
+}
+
 /**
  * Publishes the list of pages at the conventional `/sitemap.xml` too. The
  * sitemap integration writes `sitemap-index.xml` and `sitemap-0.xml`; the site
@@ -53,8 +59,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // Only guides declare when they changed; a build date on every page would
-      // tell search engines that pages changed when they did not.
+      // Only the guides and their index declare when they changed; a build date on
+      // every page would tell search engines that pages changed when they did not.
       serialize(item) {
         const lastmod = guideDates.get(new URL(item.url).pathname);
         if (lastmod) {
