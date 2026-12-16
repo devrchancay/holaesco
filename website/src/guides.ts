@@ -21,3 +21,11 @@ export async function getGuides(): Promise<Guide[]> {
 export function getGuidePath(guide: Guide): string {
   return `${GUIDES_PATH}${guide.id}/`;
 }
+
+/**
+ * Name for structured data: the visible title ends in a period by house style,
+ * but a breadcrumb or collection name in search results reads better without it.
+ */
+export function toStructuredName(title: string): string {
+  return title.replace(/\.$/, '');
+}

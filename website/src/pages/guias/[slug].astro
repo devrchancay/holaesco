@@ -2,7 +2,8 @@
 import { render } from 'astro:content';
 import ContactButton from '../../components/ContactButton.astro';
 import { siteConfig } from '../../config/site';
-import { GUIDES_PATH, getGuides, getGuidePath, type Guide } from '../../guides';
+import ogImage from '../../assets/og.png';
+import { GUIDES_PATH, getGuides, getGuidePath, toStructuredName, type Guide } from '../../guides';
 import { DEFAULT_LOCALE, getDictionary } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/prompt-builder.css';
@@ -30,6 +31,7 @@ const siteUrl = new URL('/', Astro.site).href;
 const pageUrl = new URL(getGuidePath(guide), Astro.site).href;
 const organizationId = `${siteUrl}#organization`;
 const organization = { '@id': organizationId };
+const imageUrl = new URL(ogImage.src, Astro.site).href;
 
 const structuredData = [
   {
@@ -41,16 +43,25 @@ const structuredData = [
     datePublished: publishedAt.toISOString(),
     dateModified: updatedAt.toISOString(),
     mainEntityOfPage: pageUrl,
+    // Google asks for an image to show an article in rich results.
+    image: imageUrl,
+    isPartOf: { '@id': `${siteUrl}#website` },
     author: organization,
     publisher: organization,
   },
   // Declared here too, so the article carries its publisher without the home page.
-  { '@type': 'Organization', '@id': organizationId, name: siteConfig.name, url: siteUrl },
+  {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: siteConfig.name,
+    url: siteUrl,
+    logo: new URL('/logo.png', Astro.site).href,
+  },
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: siteConfig.name, item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: t.guides.title, item: new URL(GUIDES_PATH, Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: toStructuredName(t.guides.title), item: new URL(GUIDES_PATH, Astro.site).href },
       { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
     ],
   },
@@ -61,6 +72,7 @@ const structuredData = [
   title={`${title} · ${siteConfig.name}`}
   description={description}
   openGraphType="article"
+  articleTimes={{ published: publishedAt, modified: updatedAt }}
   structuredData={structuredData}
 >
   <article class="container guide">
