@@ -48,7 +48,10 @@ Confirmed by the owner (2026-12-08) as true today:
 - Services and the claims attached to each one live in `src/i18n/es.ts`.
 - The site is Spanish only for now. i18n is set up so other locales can be
   added.
-- The site ships HTML and CSS only, no JavaScript, for speed on phones.
+- The site ships HTML and CSS only, no JavaScript, for speed on phones. One
+  exception, asked for by the owner on 2026-12-15: a form inside a guide that
+  builds a request for an AI assistant from the reader's details. It runs in the
+  browser and sends nothing anywhere.
 - AI assistants answer only with business data the client approves, hand over
   to a person when they do not know, and have a monthly spending cap.
 - The website price includes a .com domain and hosting for the first year
@@ -118,3 +121,28 @@ Undecided, do not invent:
    scale or track record that does not exist is not.
 5. The client owns it. Ownership of the domain and content is stated wherever
    trust is at stake.
+
+## Guides
+
+Decided by the owner on 2026-12-15: the site publishes a small set of guides
+under `/guias/` that answer what an owner asks right before buying (price,
+Google Maps, and similar), instead of a general blog. Each guide ends in the
+WhatsApp button. They exist to be found in search now that the site no longer
+targets one country. Keep them few, concrete and true to the offer.
+
+## After publishing (stated by the owner on 2026-12-15)
+
+- Esco is a team of several developers. Most of its projects are confidential
+  and are not shown as references. This replaces the earlier "one person"
+  description above.
+- After a website is published, Esco monitors how it ranks in search and keeps
+  adjusting it. No position is promised.
+- Maintenance covers security updates and small changes: a phone number, a new
+  service, a text or an image.
+- Websites are prepared so search engines and AI assistants can understand
+  them, and that is tested. Appearing in answers is not promised.
+- A website is built by the team checking each detail (phones, browsers, speed,
+  search), not from a single request to an AI tool. The site may say so.
+- Not promised on the site until the owner confirms it: help when the domain
+  comes up for renewal, and that an AI assistant will recommend the business.
+

@@ -1,15 +1,71 @@
 // @ts-check
+import { copyFileSync, readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 // Production origin. Drives canonical URLs, Open Graph, robots.txt and the sitemap.
 const SITE_URL = 'https://holaesco.com';
 
+const GUIDES_DIR = new URL('./src/content/guides/', import.meta.url);
+
+/**
+ * Date each guide last changed, by URL path, read from its front matter
+ * (`updatedAt`, else `publishedAt`). The sitemap reports it as `lastmod`.
+ */
+function readGuideDates() {
+  /** @type {Map<string, string>} */
+  const dates = new Map();
+  for (const file of readdirSync(GUIDES_DIR)) {
+    const text = readFileSync(new URL(file, GUIDES_DIR), 'utf8');
+    const date = text.match(/^updatedAt:\s*(\S+)/m) ?? text.match(/^publishedAt:\s*(\S+)/m);
+    if (date) {
+      dates.set(`/guias/${file.replace(/\.mdx?$/, '')}/`, new Date(date[1]).toISOString());
+    }
+  }
+  return dates;
+}
+
+const guideDates = readGuideDates();
+
+/**
+ * Publishes the list of pages at the conventional `/sitemap.xml` too. The
+ * sitemap integration writes `sitemap-index.xml` and `sitemap-0.xml`; the site
+ * has one list, so `sitemap.xml` is a copy of it.
+ *
+ * @returns {import('astro').AstroIntegration}
+ */
+function sitemapAlias() {
+  return {
+    name: 'sitemap-alias',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        copyFileSync(new URL('sitemap-0.xml', dir), new URL('sitemap.xml', dir));
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
-  // The site is rebuilt only when it changes, so the build date is the last change.
-  integrations: [sitemap({ lastmod: new Date() })],
+  // MDX lets a guide place a component, such as a form, in the middle of its text.
+  integrations: [
+    mdx(),
+    sitemap({
+      // Only guides declare when they changed; a build date on every page would
+      // tell search engines that pages changed when they did not.
+      serialize(item) {
+        const lastmod = guideDates.get(new URL(item.url).pathname);
+        if (lastmod) {
+          item.lastmod = lastmod;
+        }
+        return item;
+      },
+    }),
+    // After the sitemap integration: it copies the file that one writes.
+    sitemapAlias(),
+  ],
 
   // Spanish only for now. Add a locale here and a dictionary in src/i18n to grow.
   i18n: {
@@ -40,14 +96,21 @@ export default defineConfig({
     },
   ],
 
+  // Guides hold plain text to copy, not code: no highlighter, so no inline styles
+  // that the CSP would block.
+  markdown: {
+    syntaxHighlight: false,
+  },
+
   // Every image gets a srcset and sizes by default.
   image: {
     layout: 'constrained',
   },
 
-  // The page ships no JavaScript of its own. The only script allowed is the
-  // Cloudflare Web Analytics beacon, which Cloudflare injects at the edge and
-  // which reports to cloudflareinsights.com.
+  // Pages ship no JavaScript, with one exception: the request builder inside a
+  // guide, whose script Astro hashes into the policy. The only third-party script
+  // allowed is the Cloudflare Web Analytics beacon, which Cloudflare injects at
+  // the edge and which reports to cloudflareinsights.com.
   security: {
     csp: {
       scriptDirective: {

@@ -123,7 +123,8 @@ visitor on a phone, with little technical vocabulary, should understand what is
 tappable at first sight.
 
 The site ships as HTML and CSS only. Nothing in the visual system may depend on
-JavaScript.
+JavaScript. The one script on the site is a tool, not decoration: the request
+builder inside a guide (see Request builder).
 
 **Key Characteristics:**
 
@@ -294,6 +295,22 @@ Firm and direct: flat, solid, no shadow.
   that pauses on hover and is off under `prefers-reduced-motion`. The answer
   keeps its space while hidden so nothing shifts. They show the kit in use; the kit itself is never
   published or linked.
+
+- **Guide (reading page):** one column with a 68ch measure, body at 19px with
+  1.6 leading, plum headings from the ramp, plum round markers on lists and
+  plum numbers on steps. It ends with one `tint` panel (24px radius) holding a
+  plum WhatsApp button. No images, no sidebar.
+- **Request builder** (`PromptBuilder.astro`): a form inside a guide. One outlined
+  panel (hairline `tint-line`, 20px radius) holding labelled fields with a 1.5px
+  `plum-line` outline and 10px radius, a pair of outlined radio options, then the
+  generated text on a `tint` block and a plum button to copy it. Without
+  JavaScript only the text block shows, with its blanks in brackets.
+- **Guide list:** rows separated by hairlines; the title is the link, with a
+  one-line summary under it. Used on the home page and on `/guias/`.
+- **Guides invitation** (home, `GuidesTeaser.astro`): one `tint` panel (24px
+  radius) with a question as the heading, a short lead and a plum button to
+  `/guias/` on one side, and the guide list on the other, with `tint-line`
+  hairlines. One column on phones.
 
 ### Links
 

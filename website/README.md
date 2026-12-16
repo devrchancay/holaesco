@@ -1,7 +1,7 @@
 # Esco website
 
 Marketing site for Esco, built with Astro. Static output, HTML and CSS only: the
-pages ship no JavaScript.
+pages ship no JavaScript, except the guide that holds the request builder.
 
 ## Commands
 
@@ -23,6 +23,25 @@ pages ship no JavaScript.
 - `src/layouts/BaseLayout.astro`: `<head>`, SEO tags and JSON-LD.
 - `src/components/`: one component per page section.
 - `src/pages/robots.txt.ts`: `robots.txt`, generated from the site URL.
+- `src/pages/llms.txt.ts`: `llms.txt`, a plain-text summary for AI assistants built
+  from the dictionary, the business data and the guides.
+- Sitemap: generated on build as `sitemap.xml` (the one `robots.txt` names) and as
+  `sitemap-index.xml` plus `sitemap-0.xml`, kept because Search Console has the index.
+
+## Guides
+
+Guides for small-business owners live in `src/content/guides/` as Markdown and are
+published under `/guias/`. The file name is the URL slug, so it is written in Spanish.
+Front matter: `title`, `description` (meta description and list summary), `publishedAt`
+and an optional `updatedAt`. Adding a file adds the page, the entry in the lists (home
+and `/guias/`) and the sitemap entry. A guide must only promise what the site promises.
+
+A guide that needs a component is written as `.mdx` and imports it. The only one so far
+is `PromptBuilder.astro`, a form that builds a request for an AI assistant in the
+browser; it is the only script the site ships. Styles of a component used from MDX go
+in a stylesheet imported by `src/pages/guias/[slug].astro` (see
+`src/styles/prompt-builder.css`): Astro leaves styles that arrive through content out
+of the page's Content Security Policy hashes, and the browser refuses them.
 
 ## Deploy (Cloudflare Workers static assets)
 

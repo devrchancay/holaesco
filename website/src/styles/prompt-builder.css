@@ -1,0 +1,144 @@
+/*
+ * Request builder inside a guide (src/components/PromptBuilder.astro). Kept in a
+ * stylesheet the guide page imports, so its hash is part of the page policy.
+ */
+.prompt-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* With the form shown, the whole tool sits in one outlined panel. */
+.prompt-builder:has(form:not([hidden])) {
+  padding: 24px;
+  border: 1px solid var(--color-tint-line);
+  border-radius: 20px;
+}
+
+.prompt-builder form:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.prompt-builder .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prompt-builder label,
+.prompt-builder legend,
+.prompt-builder .output-label {
+  font-weight: 600;
+}
+
+.prompt-builder input:not([type='radio']),
+.prompt-builder textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--color-plum-line);
+  border-radius: 10px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  caret-color: var(--color-plum);
+}
+
+.prompt-builder textarea {
+  resize: vertical;
+}
+
+.prompt-builder input:not([type='radio']):hover,
+.prompt-builder textarea:hover {
+  border-color: var(--color-plum);
+}
+
+.prompt-builder .hint {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.prompt-builder .tone {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.prompt-builder legend {
+  padding: 0;
+}
+
+.prompt-builder .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.prompt-builder .option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid var(--color-plum-line);
+  border-radius: 10px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.prompt-builder .option:hover,
+.prompt-builder .option:has(:checked) {
+  border-color: var(--color-plum);
+  background: var(--color-tint);
+}
+
+.prompt-builder .option:has(:checked) {
+  font-weight: 600;
+}
+
+.prompt-builder .option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-plum);
+}
+
+.prompt-builder pre {
+  margin: 0;
+}
+
+/* The request is long: with the copy button present it scrolls inside its block. */
+.prompt-builder:has(form:not([hidden])) pre {
+  max-height: 26rem;
+  overflow-y: auto;
+  scrollbar-color: var(--color-plum-line) transparent;
+}
+
+.prompt-builder .result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prompt-builder .actions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.prompt-builder button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.prompt-builder .status {
+  font-weight: 600;
+  color: var(--color-plum);
+}

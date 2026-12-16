@@ -1,0 +1,72 @@
+---
+import { getGuides, getGuidePath } from '../guides';
+
+interface Props {
+  /** Background the list sits on; it picks a hairline that shows against it. */
+  surface?: 'white' | 'tint';
+}
+
+const { surface = 'white' } = Astro.props;
+const guides = await getGuides();
+---
+
+<ul class:list={['guide-list', { 'on-tint': surface === 'tint' }]}>
+  {
+    guides.map((guide) => (
+      <li>
+        <a href={getGuidePath(guide)}>
+          <span class="title">{guide.data.title}</span>
+          <span class="summary">{guide.data.description}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* Guides as rows separated by hairlines; the whole row is the link. */
+  .guide-list {
+    --row-line: var(--color-line);
+  }
+
+  .guide-list.on-tint {
+    --row-line: var(--color-tint-line);
+  }
+
+  .guide-list li {
+    border-top: 1px solid var(--row-line);
+  }
+
+  .guide-list li:last-child {
+    border-bottom: 1px solid var(--row-line);
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-block: 22px;
+    text-decoration: none;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.6875rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-plum);
+    text-wrap: balance;
+  }
+
+  a:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+
+  .summary {
+    max-width: 60ch;
+    color: var(--color-text-soft);
+  }
+</style>
