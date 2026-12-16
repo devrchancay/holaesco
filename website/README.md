@@ -23,6 +23,10 @@ pages ship no JavaScript, except the guide that holds the request builder.
 - `src/layouts/BaseLayout.astro`: `<head>`, SEO tags and JSON-LD.
 - `src/components/`: one component per page section.
 - `src/pages/robots.txt.ts`: `robots.txt`, generated from the site URL.
+- `src/pages/llms.txt.ts`: `llms.txt`, a plain-text summary for AI assistants built
+  from the dictionary, the business data and the guides.
+- Sitemap: generated on build as `sitemap.xml` (the one `robots.txt` names) and as
+  `sitemap-index.xml` plus `sitemap-0.xml`, kept because Search Console has the index.
 
 ## Guides
 

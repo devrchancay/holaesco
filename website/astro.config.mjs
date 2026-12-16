@@ -1,5 +1,5 @@
 // @ts-check
-import { readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -28,6 +28,24 @@ function readGuideDates() {
 
 const guideDates = readGuideDates();
 
+/**
+ * Publishes the list of pages at the conventional `/sitemap.xml` too. The
+ * sitemap integration writes `sitemap-index.xml` and `sitemap-0.xml`; the site
+ * has one list, so `sitemap.xml` is a copy of it.
+ *
+ * @returns {import('astro').AstroIntegration}
+ */
+function sitemapAlias() {
+  return {
+    name: 'sitemap-alias',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        copyFileSync(new URL('sitemap-0.xml', dir), new URL('sitemap.xml', dir));
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
@@ -45,6 +63,8 @@ export default defineConfig({
         return item;
       },
     }),
+    // After the sitemap integration: it copies the file that one writes.
+    sitemapAlias(),
   ],
 
   // Spanish only for now. Add a locale here and a dictionary in src/i18n to grow.
