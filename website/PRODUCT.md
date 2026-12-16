@@ -141,4 +141,6 @@ targets one country. Keep them few, concrete and true to the offer.
   service, a text or an image.
 - Websites are prepared so search engines and AI assistants can understand
   them, and that is tested. Appearing in answers is not promised.
+- A website is built by the team checking each detail (phones, browsers, speed,
+  search), not from a single request to an AI tool. The site may say so.
 
