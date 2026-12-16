@@ -198,6 +198,12 @@ const structuredData = [
     overflow-wrap: anywhere;
   }
 
+  /* File names and addresses inside a sentence. */
+  .prose :global(:not(pre) > code) {
+    font-family: inherit;
+    font-weight: 600;
+  }
+
   .prose :global(pre code) {
     font-family: inherit;
   }
