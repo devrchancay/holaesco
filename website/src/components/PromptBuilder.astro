@@ -18,16 +18,15 @@ interface FieldSetup {
   name: FieldName;
   control: 'input' | 'textarea';
   type?: 'text' | 'tel';
-  autocomplete?: 'organization' | 'street-address' | 'tel';
 }
 
 const fieldSetups: FieldSetup[] = [
-  { name: 'name', control: 'input', autocomplete: 'organization' },
+  { name: 'name', control: 'input' },
   { name: 'activity', control: 'input' },
   { name: 'offer', control: 'textarea' },
-  { name: 'address', control: 'input', autocomplete: 'street-address' },
+  { name: 'address', control: 'input' },
   { name: 'hours', control: 'input' },
-  { name: 'whatsapp', control: 'input', type: 'tel', autocomplete: 'tel' },
+  { name: 'whatsapp', control: 'input', type: 'tel' },
   { name: 'colors', control: 'input' },
   { name: 'reference', control: 'input' },
 ];
@@ -60,19 +59,19 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
   data-copied={t.copied}
   data-copy-failed={t.copyFailed}
 >
-  <form hidden novalidate aria-label={t.title} data-form>
+  <form hidden novalidate autocomplete="off" aria-label={t.title} data-form>
     {
       fields.map((field) => (
         <div class="field">
           <label for={field.id}>{field.label}</label>
           {field.control === 'textarea' ? (
-            <textarea id={field.id} name={field.name} rows="4" aria-describedby={field.hint && `${field.id}-hint`} />
+            <textarea id={field.id} name={field.name} rows="4" autocomplete="off" aria-describedby={field.hint && `${field.id}-hint`} />
           ) : (
             <input
               id={field.id}
               name={field.name}
               type={field.type ?? 'text'}
-              autocomplete={field.autocomplete ?? 'off'}
+              autocomplete="off"
               aria-describedby={field.hint && `${field.id}-hint`}
             />
           )}
