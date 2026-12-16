@@ -207,21 +207,37 @@ export const es = {
   },
   // Form inside the guide on building a page with AI: the reader fills it in and
   // gets a request to paste into an assistant. Tokens in `template` are field names.
+  // A field with a `fallback` is optional: left empty, the fallback goes into the request.
   promptBuilder: {
     // Accessible name of the form.
     title: 'Datos de tu negocio',
     fields: {
       name: { label: 'Nombre del negocio', placeholder: '[nombre]' },
       activity: { label: 'A qué se dedica', placeholder: '[a qué se dedica]', hint: 'Por ejemplo: panadería de masa madre.' },
+      difference: {
+        label: 'Qué te diferencia de otros negocios (opcional)',
+        placeholder: '[qué te diferencia, o «pregúntame»]',
+        hint: 'Por ejemplo: horneamos cada mañana y entregamos a domicilio.',
+        fallback: 'pregúntamelo antes de escribir los textos; no pongas frases genéricas',
+      },
       offer: {
         label: 'Qué vendes y a qué precio',
         placeholder: '[lista]',
         hint: 'Un producto o servicio por línea.',
       },
+      ordering: {
+        label: 'Cómo te hacen un pedido (opcional)',
+        placeholder: '[cómo te piden, o «pregúntame»]',
+        hint: 'Por ejemplo: escriben por WhatsApp, pagan por transferencia y retiran en el local.',
+        fallback: 'pregúntamelo; no inventes los pasos',
+      },
       address: { label: 'Dirección', placeholder: '[dirección]' },
       hours: { label: 'Horario', placeholder: '[horario]', hint: 'Por ejemplo: lunes a sábado, de 8 a 18.' },
-      whatsapp: { label: 'WhatsApp', placeholder: '[número]' },
-      // Optional fields: left empty, `fallback` goes into the request instead.
+      whatsapp: {
+        label: 'WhatsApp',
+        placeholder: '[número]',
+        hint: 'Incluye el código de tu país. Por ejemplo: +593 99 123 4567.',
+      },
       colors: {
         label: 'Colores de tu negocio (opcional)',
         placeholder: '[tus colores, o «elige tú»]',
@@ -251,22 +267,26 @@ export const es = {
       'A qué se dedica: {activity}.',
       'Qué vendo y a qué precio: {offer}',
       'Dirección: {address}. Horario: {hours}.',
-      'WhatsApp: {whatsapp}.',
+      'Qué me diferencia: {difference}.',
+      'Cómo me hacen un pedido: {ordering}.',
+      'WhatsApp: {whatsapp}. Para el botón usa https://wa.me/ seguido del número internacional, solo con dígitos. Si falta el código del país, pregúntamelo.',
       '',
       'SECCIONES, EN ESTE ORDEN',
-      '1. Arriba: el nombre, una frase corta que diga qué vendo y para quién, y un botón grande que abra el chat de WhatsApp.',
+      '1. Arriba: el nombre, una frase corta que diga qué vendo, para quién y qué me diferencia, y un botón grande que abra el chat de WhatsApp.',
       '2. Qué vendemos: cada producto o servicio con su precio.',
       '3. Dónde estamos: dirección, horario y un mapa.',
-      '4. Cómo pedir: los pasos en pocas palabras y otra vez el botón de WhatsApp.',
+      '4. Cómo pedir: los pasos que te di, en pocas palabras, y otra vez el botón de WhatsApp.',
       '',
       'DISEÑO',
       'Colores: {colors}.',
-      'Referencia de estilo: {reference}.',
+      'Referencia de estilo: {reference}. Si es un enlace y no puedes abrirlo, pídeme una captura.',
+      '- La primera pantalla muestra qué vendo, una foto protagonista y el botón de WhatsApp. En computadora, texto y foto lado a lado; en celular, primero el mensaje y el botón.',
       '- Estilo limpio y actual, con mucho espacio en blanco. Deja aire entre secciones, más separación entre una sección y otra que dentro de cada una, y márgenes cómodos a los lados en el celular.',
       '- Una sola familia de letra, fácil de leer. Títulos grandes y claros, texto de al menos 16 px y buen contraste entre la letra y el fondo.',
       '- Un solo color para los botones, usado solo en los botones, para que se note dónde tocar. Botones grandes, fáciles de tocar con el dedo.',
-      '- Los mismos tamaños, bordes y espacios en toda la página, con todo alineado.',
-      '- Deja espacios marcados para mis fotos reales y dime qué foto va en cada uno. No uses fotos de banco de imágenes ni ilustraciones genéricas.',
+      '- Los mismos tamaños, bordes y espacios en toda la página, con todo alineado. Varía la composición entre secciones: no repitas tarjetas idénticas.',
+      '- Comprueba que nada se salga de la pantalla en un celular angosto, de 320 px de ancho.',
+      '- Pregúntame los nombres de los archivos de mis fotos y úsalos exactamente en la página. Si todavía no las tengo, deja espacios marcados y dime qué foto va en cada uno. No uses fotos de banco de imágenes ni ilustraciones genéricas.',
       '- Sin animaciones llamativas ni ventanas emergentes. Que cargue rápido.',
       '',
       'TEXTOS',
@@ -275,12 +295,17 @@ export const es = {
       'REGLAS',
       'No inventes precios, opiniones de clientes ni datos que no te di. Si te falta algo, pregúntame antes de hacer la página.',
       'Antes de empezar, dime en pocas líneas cómo la vas a organizar y qué colores y letra propones.',
+      'Entrégame la página en un solo archivo index.html descargable, con los estilos dentro, que pueda abrir directamente en el navegador y publicar sin instalar programas.',
     ].join('\n'),
     outputLabel: 'Tu pedido',
     copy: 'Copiar el pedido',
     copied: 'Copiado. Pégalo en la herramienta que elegiste.',
-    copyFailed: 'No se pudo copiar. Mantén presionado el texto y cópialo a mano.',
-    privacy: 'Lo que escribes no sale de esta página. No lo guardamos ni lo enviamos a ningún lado.',
+    copyFailed: 'No se pudo copiar. El texto quedó seleccionado: cópialo desde el menú, o con Ctrl+C o ⌘C en computadora.',
+    // Shown when the reader tries to copy with required fields empty.
+    incomplete: 'Faltan datos. Completa los campos marcados y vuelve a copiar.',
+    required: 'Completa este campo.',
+    privacy:
+      'Lo que escribes aquí no sale de esta página: no lo guardamos ni lo enviamos. Cuando pegues el pedido en otra herramienta, esa herramienta sí recibe estos datos.',
   },
   work: {
     title: 'Trabajos.',

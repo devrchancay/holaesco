@@ -28,7 +28,8 @@ const dateLabel = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone:
 
 const siteUrl = new URL('/', Astro.site).href;
 const pageUrl = new URL(getGuidePath(guide), Astro.site).href;
-const organization = { '@id': `${siteUrl}#organization` };
+const organizationId = `${siteUrl}#organization`;
+const organization = { '@id': organizationId };
 
 const structuredData = [
   {
@@ -40,9 +41,11 @@ const structuredData = [
     datePublished: publishedAt.toISOString(),
     dateModified: updatedAt.toISOString(),
     mainEntityOfPage: pageUrl,
-    author: { '@type': 'Organization', name: siteConfig.name, url: siteUrl },
+    author: organization,
     publisher: organization,
   },
+  // Declared here too, so the article carries its publisher without the home page.
+  { '@type': 'Organization', '@id': organizationId, name: siteConfig.name, url: siteUrl },
   {
     '@type': 'BreadcrumbList',
     itemListElement: [

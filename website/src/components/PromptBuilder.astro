@@ -23,7 +23,9 @@ interface FieldSetup {
 const fieldSetups: FieldSetup[] = [
   { name: 'name', control: 'input' },
   { name: 'activity', control: 'input' },
+  { name: 'difference', control: 'input' },
   { name: 'offer', control: 'textarea' },
+  { name: 'ordering', control: 'input' },
   { name: 'address', control: 'input' },
   { name: 'hours', control: 'input' },
   { name: 'whatsapp', control: 'input', type: 'tel' },
@@ -33,7 +35,8 @@ const fieldSetups: FieldSetup[] = [
 
 const fields = fieldSetups.map((setup) => {
   const copy: { label: string; placeholder: string; hint?: string; fallback?: string } = t.fields[setup.name];
-  return { ...setup, ...copy, id: `prompt-${setup.name}` };
+  // A field without a fallback has no sensible default, so it must be filled in.
+  return { ...setup, ...copy, id: `prompt-${setup.name}`, required: !copy.fallback };
 });
 
 const placeholders: Record<string, string> = { tone: t.tone.placeholder };
@@ -58,20 +61,31 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
   data-fallbacks={JSON.stringify(fallbacks)}
   data-copied={t.copied}
   data-copy-failed={t.copyFailed}
+  data-incomplete={t.incomplete}
+  data-required={t.required}
 >
-  <form hidden novalidate autocomplete="off" aria-label={t.title} data-form>
+  <form hidden autocomplete="off" aria-label={t.title} data-form>
+    <p class="hint">{t.privacy}</p>
     {
       fields.map((field) => (
         <div class="field">
           <label for={field.id}>{field.label}</label>
           {field.control === 'textarea' ? (
-            <textarea id={field.id} name={field.name} rows="4" autocomplete="off" aria-describedby={field.hint && `${field.id}-hint`} />
+            <textarea
+              id={field.id}
+              name={field.name}
+              rows="4"
+              autocomplete="off"
+              required={field.required}
+              aria-describedby={field.hint && `${field.id}-hint`}
+            />
           ) : (
             <input
               id={field.id}
               name={field.name}
               type={field.type ?? 'text'}
               autocomplete="off"
+              required={field.required}
               aria-describedby={field.hint && `${field.id}-hint`}
             />
           )}
@@ -89,7 +103,7 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
         {
           t.tone.options.map((option) => (
             <label class="option">
-              <input type="radio" name="tone" value={option.value} />
+              <input type="radio" name="tone" value={option.value} required />
               {option.label}
             </label>
           ))
@@ -100,12 +114,11 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
 
   <div class="result">
     <p class="output-label" id="prompt-output-label" hidden data-enhanced>{t.outputLabel}</p>
-    <pre aria-labelledby="prompt-output-label" data-output>{emptyRequest}</pre>
+    <pre role="region" aria-labelledby="prompt-output-label" data-output>{emptyRequest}</pre>
     <div class="actions" hidden data-enhanced>
       <button class="btn btn--md btn--plum" type="button" data-copy>{t.copy}</button>
       <p class="status" role="status" data-status></p>
     </div>
-    <p class="hint" hidden data-enhanced>{t.privacy}</p>
   </div>
 </div>
 
@@ -150,11 +163,20 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
     const placeholders: Record<string, string> = JSON.parse(root.dataset.placeholders ?? '{}');
     const fallbacks: Record<string, string> = JSON.parse(root.dataset.fallbacks ?? '{}');
 
+    const requiredMessage = root.dataset.required ?? '';
+    const requiredControls = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'input[required]:not([type="radio"]), textarea[required]',
+    );
+
     const render = (): void => {
       output.textContent = template.replace(TOKEN, (token, name: string) => {
         return readValue(form, name) || fallbacks[name] || placeholders[name] || token;
       });
       status.textContent = '';
+      // A value of only spaces or periods is as good as empty.
+      for (const control of requiredControls) {
+        control.setCustomValidity(readValue(form, control.name) ? '' : requiredMessage);
+      }
     };
 
     form.addEventListener('input', render);
@@ -163,10 +185,15 @@ const emptyRequest = t.template.replace(/\{(\w+)\}/g, (token, name: string) => p
     });
 
     copyButton.addEventListener('click', async () => {
+      if (!form.reportValidity()) {
+        status.textContent = root.dataset.incomplete ?? '';
+        return;
+      }
       try {
         await navigator.clipboard.writeText(output.textContent ?? '');
         status.textContent = root.dataset.copied ?? '';
       } catch {
+        output.focus();
         selectText(output);
         status.textContent = root.dataset.copyFailed ?? '';
       }

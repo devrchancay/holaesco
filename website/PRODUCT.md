@@ -143,4 +143,6 @@ targets one country. Keep them few, concrete and true to the offer.
   them, and that is tested. Appearing in answers is not promised.
 - A website is built by the team checking each detail (phones, browsers, speed,
   search), not from a single request to an AI tool. The site may say so.
+- Not promised on the site until the owner confirms it: help when the domain
+  comes up for renewal, and that an AI assistant will recommend the business.
 

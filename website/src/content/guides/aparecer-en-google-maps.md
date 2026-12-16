@@ -25,7 +25,7 @@ La verificación puede tardar unos días. Hasta que termine, el perfil puede no 
 Aparecer es el primer paso. Lo que hace que alguien te elija a ti y no al de al lado es esto:
 
 - **Sube fotos reales.** La entrada, el interior y tus productos. Con el teléfono basta.
-- **Pide opiniones.** A cada cliente contento, pídele que te deje una. Lo más fácil es enviarle el enlace por WhatsApp justo después de atenderlo.
+- **Pide opiniones.** Invita a todos tus clientes a contar su experiencia, sin pedirles una calificación concreta. Lo más fácil es enviarle el enlace por WhatsApp justo después de atenderlo.
 - **Contesta todas las opiniones**, las buenas y las malas. Una queja contestada con calma habla bien de ti ante quien la lee.
 - **Mantén el horario al día**, sobre todo en feriados. Un cliente que llega y encuentra cerrado difícilmente vuelve.
 

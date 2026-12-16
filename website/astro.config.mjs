@@ -1,4 +1,5 @@
 // @ts-check
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -6,12 +7,45 @@ import sitemap from '@astrojs/sitemap';
 // Production origin. Drives canonical URLs, Open Graph, robots.txt and the sitemap.
 const SITE_URL = 'https://holaesco.com';
 
+const GUIDES_DIR = new URL('./src/content/guides/', import.meta.url);
+
+/**
+ * Date each guide last changed, by URL path, read from its front matter
+ * (`updatedAt`, else `publishedAt`). The sitemap reports it as `lastmod`.
+ */
+function readGuideDates() {
+  /** @type {Map<string, string>} */
+  const dates = new Map();
+  for (const file of readdirSync(GUIDES_DIR)) {
+    const text = readFileSync(new URL(file, GUIDES_DIR), 'utf8');
+    const date = text.match(/^updatedAt:\s*(\S+)/m) ?? text.match(/^publishedAt:\s*(\S+)/m);
+    if (date) {
+      dates.set(`/guias/${file.replace(/\.mdx?$/, '')}/`, new Date(date[1]).toISOString());
+    }
+  }
+  return dates;
+}
+
+const guideDates = readGuideDates();
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
-  // The site is rebuilt only when it changes, so the build date is the last change.
   // MDX lets a guide place a component, such as a form, in the middle of its text.
-  integrations: [mdx(), sitemap({ lastmod: new Date() })],
+  integrations: [
+    mdx(),
+    sitemap({
+      // Only guides declare when they changed; a build date on every page would
+      // tell search engines that pages changed when they did not.
+      serialize(item) {
+        const lastmod = guideDates.get(new URL(item.url).pathname);
+        if (lastmod) {
+          item.lastmod = lastmod;
+        }
+        return item;
+      },
+    }),
+  ],
 
   // Spanish only for now. Add a locale here and a dictionary in src/i18n to grow.
   i18n: {
