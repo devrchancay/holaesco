@@ -2,6 +2,7 @@
 title: ¿Cuánto cuesta una página web para un negocio pequeño?
 description: Qué se paga una sola vez, qué se paga cada año y qué preguntar antes de contratar a alguien.
 publishedAt: 2026-12-15
+updatedAt: 2026-12-18
 ---
 
 Depende de quién la haga y de lo que incluya. Una página sencilla puede costar desde casi nada, si la armas tú, hasta varios miles de dólares con una agencia. Esta guía explica de dónde sale esa diferencia, para que compares precios sabiendo qué estás comprando.
@@ -25,7 +26,7 @@ Cuando dos precios se ven muy distintos, casi siempre es porque uno incluye cosa
 
 ## Cuánto cuesta con Esco
 
-Una página web sencilla, de hasta 3 secciones, empieza en **US$120**. Ese precio incluye:
+Una página web sencilla, de hasta 3 secciones, empieza en **US$100**. Ese precio incluye:
 
 - La dirección de tu página (una .com), a tu nombre.
 - El primer año en línea.

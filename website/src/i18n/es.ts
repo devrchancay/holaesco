@@ -1,10 +1,10 @@
 /** Spanish dictionary. Keys are English, values are the product copy. */
 export const es = {
   meta: {
-    title: 'Esco · Páginas web para tu negocio, desde US$120',
+    title: 'Esco · Páginas web para tu negocio, desde US$100',
     description:
       'Páginas web, apps, sistemas a medida e IA para negocios pequeños, en español y desde cualquier país. Precio claro por escrito y empiezas por WhatsApp.',
-    ogImageAlt: 'Esco: la página web de tu negocio, desde US$120. Webs, apps, sistemas e IA.',
+    ogImageAlt: 'Esco: la página web de tu negocio, desde US$100. Webs, apps, sistemas e IA.',
   },
   common: {
     skipToContent: 'Saltar al contenido',
@@ -15,7 +15,7 @@ export const es = {
     defaultMessage: 'Hola, quiero información para mi negocio.',
   },
   hero: {
-    title: 'La página web de tu negocio, desde US$120.',
+    title: 'La página web de tu negocio, desde US$100.',
     lead: 'Con la dirección de tu página y el primer año en línea incluidos. Te damos el precio por escrito antes de empezar y lo coordinamos todo por WhatsApp, desde cualquier país. También hacemos apps, sistemas e IA.',
     primaryCta: 'Empezar por WhatsApp',
     reassurance: 'Preguntar es gratis y no te compromete a nada.',
@@ -37,7 +37,7 @@ export const es = {
       'Un kit con textos listos para tu negocio',
     ],
     note: 'La dirección de tu página (una .com) queda a tu nombre. Desde el segundo año solo pagas su renovación, unos US$15 al año. El precio sube con más secciones o si hay que conectarla con otros sistemas.',
-    price: 'Desde US$120',
+    price: 'Desde US$100',
     cta: 'Quiero mi web',
     whatsappMessage: 'Hola, quiero una página web para mi negocio.',
     imageAlt: 'Laptop con la página web de un negocio',
@@ -199,7 +199,7 @@ export const es = {
     // Shown before the date a guide was last updated.
     updatedLabel: 'Actualizada el',
     ctaTitle: '¿Quieres tu página web?',
-    ctaLead: 'Desde US$120, con tu dirección .com y el primer año en línea. Preguntar es gratis.',
+    ctaLead: 'Desde US$100, con tu dirección .com y el primer año en línea. Preguntar es gratis.',
     cta: 'Escribir por WhatsApp',
     whatsappMessage: 'Hola, leí una guía de Esco y quiero una página web para mi negocio.',
     allGuides: 'Ver todas las guías',
@@ -323,7 +323,7 @@ export const es = {
       {
         question: '¿Cuánto cuesta?',
         answer:
-          'Una página web sencilla, de hasta 3 secciones, empieza en US$120 e incluye la dirección de tu página (una .com) y mantenerla en línea el primer año. El precio sube si necesitas más secciones o conectarla con otros sistemas. Las apps, los sistemas y la IA se cotizan según lo que necesites. En todos los casos recibes el precio por escrito antes de empezar.',
+          'Una página web sencilla, de hasta 3 secciones, empieza en US$100 e incluye la dirección de tu página (una .com) y mantenerla en línea el primer año. El precio sube si necesitas más secciones o conectarla con otros sistemas. Las apps, los sistemas y la IA se cotizan según lo que necesites. En todos los casos recibes el precio por escrito antes de empezar.',
       },
       {
         question: '¿Qué es el kit que viene con la página?',
