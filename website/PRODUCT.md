@@ -28,7 +28,7 @@ Confirmed by the owner (2026-12-08) as true today:
 - The price and what it includes are given in writing before any work starts.
 - The client talks directly to a person on WhatsApp, the channel they already
   use. No forms, no meetings.
-- Entry is cheap: a website starts at $120 with the domain and the first year online
+- Entry is cheap: a website starts at $100 with the domain and the first year online
   included, and the client can grow later.
 - Everything stays in the client's name: the domain and the content. The
   client is not tied to Esco.
@@ -61,7 +61,7 @@ Confirmed by the owner (2026-12-08) as true today:
 
 Confirmed by the owner on 2026-12-08:
 
-- The $120 website has up to 3 sections; Esco helps write the texts and uses the
+- The $100 website has up to 3 sections; Esco helps write the texts and uses the
   client's photos when they have them.
 - A simple website is delivered in 2 days.
 - Every website comes with a kit personalised with the client's data, included

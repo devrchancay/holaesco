@@ -21,7 +21,7 @@ export const siteConfig = {
     openGraphLocale: 'es_LA',
   },
   /** Lowest price of the lead offer (a simple website), in `market.currency`. */
-  startingPrice: 120,
+  startingPrice: 100,
   social: {
     instagram: '',
     facebook: 'https://www.facebook.com/holaesco/',
